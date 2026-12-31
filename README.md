@@ -15,7 +15,6 @@ game review.
 | `apps/LolTeam.Core` | Pure business rules (teams, slots, captain, votes) |
 | `apps/LolTeam.Stats` | Statistics computation |
 | `apps/LolTeam.Client` | Avalonia desktop client |
-| `apps/LolTeam.Server` | Server holding the Riot API key and the login system (not open source) |
 | `apps/LolTeam.Analysis.Ai`, `Review`, `Capture` | Later phases |
 | `tests/` | One folder per library and per project |
 | `docs/` | Design notes and decision log |
@@ -29,8 +28,8 @@ game review.
 
 ## License
 
-Everything in this repository except `apps/LolTeam.Server` is released under the GNU General Public License v3.0 only (`GPL-3.0-only`, see `LICENSE`).
-`apps/LolTeam.Server` is proprietary and is not covered by that license.
+Everything in this repository is released under the GNU General Public License v3.0 only (`GPL-3.0-only`, see `LICENSE`).
+The server (Riot API key and login system) is kept outside this repository and is not open source.
 
 ## Disclaimer
 
