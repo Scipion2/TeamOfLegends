@@ -1,0 +1,64 @@
+# Editor and style rules shared by every contributor. See docs/decisions for the reasoning.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{json,yml,yaml,csproj,props,targets,xml,axaml}]
+indent_size = 2
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.cs]
+
+# --- Explicit types: 'var' is never used --------------------------------------------------------
+csharp_style_var_for_built_in_types = false:error
+csharp_style_var_when_type_is_apparent = false:error
+csharp_style_var_elsewhere = false:error
+
+# --- Formatting ---------------------------------------------------------------------------------
+# Binary operators are written without surrounding spaces (a=b, a==b).
+csharp_space_around_binary_operators = none
+# Single-statement bodies have no braces.
+csharp_prefer_braces = false:suggestion
+# Allman style: every opening brace goes on its own line (checked by scripts/CheckCodeStandards.sh).
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+
+# --- Naming: PascalCase everywhere (fields, parameters and locals included) -----------------------
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_rule.constants_are_free.symbols = constants
+dotnet_naming_rule.constants_are_free.style = pascal_case_style
+dotnet_naming_rule.constants_are_free.severity = none
+
+dotnet_naming_symbols.everything.applicable_kinds = class, struct, interface, enum, property, method, field, event, delegate, local, parameter, local_function, namespace, type_parameter
+dotnet_naming_rule.pascal_case_everywhere.symbols = everything
+dotnet_naming_rule.pascal_case_everywhere.style = pascal_case_style
+dotnet_naming_rule.pascal_case_everywhere.severity = warning
+
+# Naming rules are only enforced by 'dotnet build' when IDE1006 is switched on explicitly.
+dotnet_diagnostic.IDE1006.severity = warning
+
+# Explicit default initialisation (int Count=0;) is allowed for readability.
+dotnet_diagnostic.CA1805.severity = none
+
+# Formatting is NOT enforced at build: the formatter always wants spaces around assignment
+# operators (a = b), which conflicts with the project convention (a=b).
+dotnet_diagnostic.IDE0055.severity = none

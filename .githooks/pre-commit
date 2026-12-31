@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs the secret scan and the coding-standards check on the files about to be committed.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Note: the checks read the working-tree copy of each staged file.
+
+set -e
+
+Root=$(git rev-parse --show-toplevel)
+Staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+[ -z "$Staged" ] && exit 0
+
+printf '%s\n' "$Staged" | tr '\n' '\0' | (cd "$Root" && xargs -0 bash scripts/CheckSecrets.sh)
+
+CSharpFiles=$(printf '%s\n' "$Staged" | grep '\.cs$' || true)
+
+if [ -n "$CSharpFiles" ]; then
+    printf '%s\n' "$CSharpFiles" | tr '\n' '\0' | (cd "$Root" && xargs -0 bash scripts/CheckCodeStandards.sh)
+fi

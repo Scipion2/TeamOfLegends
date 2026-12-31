@@ -1,0 +1,75 @@
+# Continuous integration: security and standards checks first, then build and test on every platform.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: the workflow can only read the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  checks:
+    name: Secrets and coding standards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Scan for secrets
+        run: bash scripts/CheckSecrets.sh
+
+      - name: Check coding standards
+        run: bash scripts/CheckCodeStandards.sh
+
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    needs: checks
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Detect solution
+        id: detect
+        shell: bash
+        run: |
+          if [ -f TeamOfLegends.slnx ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No TeamOfLegends.slnx yet: build and test skipped."
+          fi
+
+      - name: Setup .NET
+        if: steps.detect.outputs.found == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet restore TeamOfLegends.slnx
+
+      - name: Build
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet build TeamOfLegends.slnx --configuration Release --no-restore
+
+      - name: Test
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet test TeamOfLegends.slnx --configuration Release --no-build
