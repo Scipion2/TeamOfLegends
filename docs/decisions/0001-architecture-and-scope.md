@@ -1,6 +1,7 @@
 # 0001 - Architecture and scope
 
 Date: 2026-12-31. Status: accepted (pre-alpha). Later decisions get their own numbered file.
+Amended by 0002: the server no longer lives in this repository.
 
 ## Goal
 
