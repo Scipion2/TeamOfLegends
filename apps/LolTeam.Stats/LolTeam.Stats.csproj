@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LolTeam.Stats</RootNamespace>
+    <Description>Statistics computed from the games of a team: one line per player and game, filters, aggregation.</Description>
+
+    <!-- Same choice as LolTeam.Core: stateless classes keep an instance API. -->
+    <NoWarn>$(NoWarn);CA1822</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LolTeam.Contracts\LolTeam.Contracts.csproj" />
+    <ProjectReference Include="..\LolTeam.Core\LolTeam.Core.csproj" />
+  </ItemGroup>
+
+</Project>

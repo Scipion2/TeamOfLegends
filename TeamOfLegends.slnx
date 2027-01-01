@@ -7,12 +7,14 @@
   <Folder Name="/apps/">
     <Project Path="apps/LolTeam.Contracts/LolTeam.Contracts.csproj" />
     <Project Path="apps/LolTeam.Core/LolTeam.Core.csproj" />
+    <Project Path="apps/LolTeam.Stats/LolTeam.Stats.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ApiConnector/ApiConnector.Tests.csproj" />
     <Project Path="tests/ApiDataBridge/ApiDataBridge.Tests.csproj" />
     <Project Path="tests/LolTeam.Contracts/LolTeam.Contracts.Tests.csproj" />
     <Project Path="tests/LolTeam.Core/LolTeam.Core.Tests.csproj" />
+    <Project Path="tests/LolTeam.Stats/LolTeam.Stats.Tests.csproj" />
     <Project Path="tests/AuthKit/AuthKit.Tests.csproj" />
   </Folder>
 </Solution>
