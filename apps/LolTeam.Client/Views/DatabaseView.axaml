@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             xmlns:views="using:LolTeam.Client.Views"
+             x:Class="LolTeam.Client.Views.DatabaseView"
+             x:DataType="vm:DatabaseViewModel">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+    <TextBlock Grid.Row="0" Text="{Binding Title}" Classes="Title" />
+
+    <!-- List mode: the shared filters. Detail mode: the button that goes back to the list. -->
+    <!-- Folded by default: the list needs the height more than the filters do. -->
+    <Expander Grid.Row="1" Header="{Binding Filter.Title}" IsExpanded="False" IsVisible="{Binding IsListOpen}" HorizontalAlignment="Stretch">
+      <views:StatsFilterView DataContext="{Binding Filter}" />
+    </Expander>
+
+    <Button Grid.Row="1" Content="{Binding BackLabel}" Command="{Binding BackCommand}" IsVisible="{Binding IsDetailOpen}" HorizontalAlignment="Left" />
+
+    <TextBlock Grid.Row="2" Text="{Binding Status}" Classes="Hint" Margin="0,12,0,8" TextWrapping="Wrap" IsVisible="{Binding IsListOpen}" />
+
+    <!-- The list: a ListBox keeps only the visible rows alive, so that thousands of games stay fast. -->
+    <Grid Grid.Row="3" RowDefinitions="Auto,*" IsVisible="{Binding IsListOpen}">
+
+      <Grid Grid.Row="0" ColumnDefinitions="150,170,90,80,*" Margin="8,0,0,0">
+        <TextBlock Grid.Column="0" Text="{Binding DateHeader}" Classes="Label" />
+        <TextBlock Grid.Column="1" Text="{Binding QueueHeader}" Classes="Label" />
+        <TextBlock Grid.Column="2" Text="{Binding ResultHeader}" Classes="Label" />
+        <TextBlock Grid.Column="3" Text="{Binding DurationHeader}" Classes="Label" />
+        <TextBlock Grid.Column="4" Text="{Binding ChampionsHeader}" Classes="Label" />
+      </Grid>
+
+      <ListBox Grid.Row="1" ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:GameRowViewModel">
+            <Grid ColumnDefinitions="150,170,90,80,*">
+              <TextBlock Grid.Column="0" Text="{Binding DateText}" />
+              <TextBlock Grid.Column="1" Text="{Binding QueueText}" />
+              <TextBlock Grid.Column="2" Text="{Binding ResultText}" Classes.Win="{Binding IsWin}" />
+              <TextBlock Grid.Column="3" Text="{Binding DurationText}" />
+              <TextBlock Grid.Column="4" Text="{Binding ChampionsText}" TextTrimming="CharacterEllipsis" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+    </Grid>
+
+    <!-- The detail of one game: our five players, then the five opponents. -->
+    <ScrollViewer Grid.Row="3" IsVisible="{Binding IsDetailOpen}" HorizontalScrollBarVisibility="Auto">
+
+      <StackPanel DataContext="{Binding Detail}" x:DataType="vm:GameDetailViewModel">
+
+        <TextBlock Text="{Binding Title}" Classes="Label" FontSize="18" />
+        <TextBlock Text="{Binding Summary}" Classes="Hint" Margin="0,2,0,16" />
+
+        <TextBlock Text="{Binding TeamTitle}" Classes="Label" Margin="0,0,0,6" />
+
+        <Grid ColumnDefinitions="220,100,150,120,*">
+          <TextBlock Grid.Column="0" Text="{Binding PlayerHeader}" Classes="Hint" Padding="4,0" />
+          <TextBlock Grid.Column="1" Text="{Binding PositionHeader}" Classes="Hint" Padding="4,0" />
+          <TextBlock Grid.Column="2" Text="{Binding ChampionHeader}" Classes="Hint" Padding="4,0" />
+          <TextBlock Grid.Column="3" Text="{Binding KdaHeader}" Classes="Hint" Padding="4,0" />
+        </Grid>
+
+        <ItemsControl ItemsSource="{Binding Team}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:GameDetailRowViewModel">
+              <Grid ColumnDefinitions="220,100,150,120,*" Classes="TableRow">
+                <TextBlock Grid.Column="0" Text="{Binding PlayerText}" Classes="Cell" />
+                <TextBlock Grid.Column="1" Text="{Binding PositionText}" Classes="Cell" />
+                <TextBlock Grid.Column="2" Text="{Binding ChampionText}" Classes="Cell" />
+                <TextBlock Grid.Column="3" Text="{Binding ResultText}" Classes="Cell" />
+                <TextBlock Grid.Column="4" Text="{Binding NoteText}" Classes="Cell Hint" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Text="{Binding OpponentsTitle}" Classes="Label" Margin="0,20,0,6" />
+
+        <TextBlock Text="{Binding NoOpponentsText}" Classes="Hint" TextWrapping="Wrap" MaxWidth="700" HorizontalAlignment="Left" />
+
+        <Grid ColumnDefinitions="100,150,200,*">
+          <TextBlock Grid.Column="0" Text="{Binding PositionHeader}" Classes="Hint" Padding="4,0" />
+          <TextBlock Grid.Column="1" Text="{Binding ChampionHeader}" Classes="Hint" Padding="4,0" />
+          <TextBlock Grid.Column="2" Text="{Binding RankHeader}" Classes="Hint" Padding="4,0" />
+          <TextBlock Grid.Column="3" Text="{Binding RankReadHeader}" Classes="Hint" Padding="4,0" />
+        </Grid>
+
+        <ItemsControl ItemsSource="{Binding OpponentRows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:GameDetailRowViewModel">
+              <Grid ColumnDefinitions="100,150,200,*" Classes="TableRow">
+                <TextBlock Grid.Column="0" Text="{Binding PositionText}" Classes="Cell" />
+                <TextBlock Grid.Column="1" Text="{Binding ChampionText}" Classes="Cell" />
+                <TextBlock Grid.Column="2" Text="{Binding ResultText}" Classes="Cell" />
+                <TextBlock Grid.Column="3" Text="{Binding NoteText}" Classes="Cell Hint" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+      </StackPanel>
+
+    </ScrollViewer>
+
+  </Grid>
+
+</UserControl>

@@ -45,6 +45,27 @@ namespace LolTeam.Client.Services.Stats
 
         }// Opens the database, brings it up to date, and reads the lines.
 
+        public async Task<IReadOnlyList<StoredOpponent>> GetOpponentsAsync(string MatchId, CancellationToken CancelToken)
+        {
+
+            string Path=Settings.GetSettings().DatabasePath;
+
+            if(string.IsNullOrWhiteSpace(Path) || !File.Exists(Path))
+                return new List<StoredOpponent>();
+
+            return await Task.Run(async ()=>
+            {
+
+                SqliteDatabase Database=new SqliteDatabase(Path);
+
+                Database.SetMigrated();
+
+                return await new SqliteMatchRepository(Database).GetOpponentsAsync(MatchId, CancelToken);
+
+            }, CancelToken);
+
+        }// Opens the database and reads the opponents of one game.
+
     }
 
 }

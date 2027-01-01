@@ -23,9 +23,16 @@ namespace LolTeam.Client.Tests
         private MainWindowViewModel GetWindow()
         {
 
-            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), GetGlobalStats(Navigation, Localizer), GetDetailedStats(Navigation, Localizer), Collection, Server);
+            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), GetDatabase(Navigation, Localizer), GetGlobalStats(Navigation, Localizer), GetDetailedStats(Navigation, Localizer), Collection, Server);
 
         }// A window wired to the fakes.
+
+        private static DatabaseViewModel GetDatabase(NavigationService Navigation, Localizer Localizer)
+        {
+
+            return new DatabaseViewModel(new FakeStatsSource(), ()=>new Dictionary<string, string>(), new StatsFilterViewModel(Localizer, TimeZoneInfo.Utc), Navigation, Localizer, TimeZoneInfo.Utc);
+
+        }// A database screen on an empty fake source.
 
         private static GlobalStatsViewModel GetGlobalStats(NavigationService Navigation, Localizer Localizer)
         {
@@ -40,6 +47,18 @@ namespace LolTeam.Client.Tests
             return new DetailedStatsViewModel(new FakeStatsSource(), ()=>new Dictionary<string, string>(), new StatsFilterViewModel(Localizer, TimeZoneInfo.Utc), Navigation, Localizer, TimeZoneInfo.Utc);
 
         }// A detailed statistics screen on an empty fake source.
+
+        [Fact]
+        public void DatabaseEntryShowsTheDatabaseScreen()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Window.Menu.Items[2].OpenCommand.Execute(null);
+
+            Assert.IsType<DatabaseViewModel>(Window.Content);
+
+        }// The menu entry "Consultation de la base" opens the real screen, not the placeholder.
 
         [Fact]
         public void DetailedStatsEntryShowsTheDetailedScreen()
@@ -97,16 +116,16 @@ namespace LolTeam.Client.Tests
             MainWindowViewModel Window=GetWindow();
 
             Window.Header.ToggleMenuCommand.Execute(null);
-            Window.Menu.Items[2].OpenCommand.Execute(null);
+            Window.Menu.Items[5].OpenCommand.Execute(null);
 
             PlaceholderViewModel Placeholder=Assert.IsType<PlaceholderViewModel>(Window.Content);
 
-            Assert.Equal(ScreenId.Database, Placeholder.Screen);
-            Assert.Equal("Consultation de la base", Placeholder.Title);
+            Assert.Equal(ScreenId.Contact, Placeholder.Screen);
+            Assert.Equal("Contact", Placeholder.Title);
             Assert.Equal("Bientôt disponible", Placeholder.Message);
             Assert.False(Window.IsMenuOpen);
 
-        }// Menu entry 1 is the database screen.
+        }// The last entry (contact) is still a placeholder: a screen without view model shows the "coming soon" text.
 
         [Fact]
         public void SettingsButtonComesBackToSettingsAndKeepsTheSameViewModel()

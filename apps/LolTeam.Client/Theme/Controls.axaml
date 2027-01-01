@@ -64,6 +64,10 @@
     <Setter Property="Padding" Value="4,6" />
     <Setter Property="CornerRadius" Value="0" />
   </Style>
+  <Style Selector="TextBlock.Win">
+    <Setter Property="Foreground" Value="#2E8B57" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
   <Style Selector="TextBlock.Cell">
     <Setter Property="Padding" Value="4,6" />
   </Style>

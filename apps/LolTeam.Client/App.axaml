@@ -20,6 +20,9 @@
     <DataTemplate DataType="vm:TeamSettingsViewModel">
       <views:TeamSettingsView />
     </DataTemplate>
+    <DataTemplate DataType="vm:DatabaseViewModel">
+      <views:DatabaseView />
+    </DataTemplate>
     <DataTemplate DataType="vm:GlobalStatsViewModel">
       <views:GlobalStatsView />
     </DataTemplate>
