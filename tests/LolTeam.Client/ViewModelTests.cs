@@ -17,11 +17,13 @@ namespace LolTeam.Client.Tests
         private readonly Localizer Localizer=new Localizer();
         private readonly NavigationService Navigation=new NavigationService();
         private readonly FakeSettingsStore Store=new FakeSettingsStore();
+        private readonly FakeServerClient Server=new FakeServerClient();
+        private readonly FakeCollectionService Collection=new FakeCollectionService();
 
         private MainWindowViewModel GetWindow()
         {
 
-            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer));
+            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), Collection, Server);
 
         }// A window wired to the fakes.
 
@@ -57,7 +59,7 @@ namespace LolTeam.Client.Tests
             MainWindowViewModel Window=GetWindow();
 
             Window.Header.ToggleMenuCommand.Execute(null);
-            Window.Menu.Items[1].OpenCommand.Execute(null);
+            Window.Menu.Items[2].OpenCommand.Execute(null);
 
             PlaceholderViewModel Placeholder=Assert.IsType<PlaceholderViewModel>(Window.Content);
 
@@ -75,7 +77,7 @@ namespace LolTeam.Client.Tests
             MainWindowViewModel Window=GetWindow();
             object First=Window.Content;
 
-            Window.Menu.Items[4].OpenCommand.Execute(null);
+            Window.Menu.Items[5].OpenCommand.Execute(null);
             Window.Header.OpenSettingsCommand.Execute(null);
 
             Assert.Same(First, Window.Content);
@@ -97,9 +99,21 @@ namespace LolTeam.Client.Tests
 
             }
 
-            Assert.Equal(new List<ScreenId> { ScreenId.Settings, ScreenId.Database, ScreenId.GlobalStats, ScreenId.DetailedStats, ScreenId.Contact }, Opened);
+            Assert.Equal(new List<ScreenId> { ScreenId.Settings, ScreenId.TeamSettings, ScreenId.Database, ScreenId.GlobalStats, ScreenId.DetailedStats, ScreenId.Contact }, Opened);
 
-        }// The five entries.
+        }// The six entries.
+
+        [Fact]
+        public void TeamEntryShowsTheTeamScreen()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Window.Menu.Items[1].OpenCommand.Execute(null);
+
+            Assert.IsType<TeamSettingsViewModel>(Window.Content);
+
+        }// Entry 1 is the team screen.
 
         [Fact]
         public void LanguageChangeRefreshesMenuAndHeaderTexts()

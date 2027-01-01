@@ -63,6 +63,26 @@ namespace LolTeam.Core.Tests
 
         }// A bad file must be noticed, not ignored.
 
+        [Fact]
+        public void QueueIdsOfAKindAreListedInOrder()
+        {
+
+            QueueCatalog Catalog=new QueueCatalog(new List<QueueDefinition>
+            {
+
+                new QueueDefinition(700, QueueKind.Clash, "clash"),
+                new QueueDefinition(440, QueueKind.Flex, "flex"),
+                new QueueDefinition(1300, QueueKind.Flex, "other flex"),
+                new QueueDefinition(420, QueueKind.SoloQueue, "solo"),
+
+            });
+
+            Assert.Equal(new List<int> { 440, 1300 }, Catalog.GetQueueIds(QueueKind.Flex));
+            Assert.Empty(Catalog.GetQueueIds(QueueKind.Tournament));
+            Assert.Equal(new List<int> { 420 }, QueueCatalog.GetEmbedded().GetQueueIds(QueueKind.SoloQueue));
+
+        }// Used to ask the server for the games of the queues to collect.
+
     }
 
 }

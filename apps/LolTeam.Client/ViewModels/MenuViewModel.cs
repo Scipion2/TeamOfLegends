@@ -20,6 +20,7 @@ namespace LolTeam.Client.ViewModels
             {
 
                 new MenuItemViewModel(ScreenId.Settings, "Menu.Settings", Localizer, Navigation),
+                new MenuItemViewModel(ScreenId.TeamSettings, "Menu.TeamSettings", Localizer, Navigation),
                 new MenuItemViewModel(ScreenId.Database, "Menu.Database", Localizer, Navigation),
                 new MenuItemViewModel(ScreenId.GlobalStats, "Menu.GlobalStats", Localizer, Navigation),
                 new MenuItemViewModel(ScreenId.DetailedStats, "Menu.DetailedStats", Localizer, Navigation),

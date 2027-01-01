@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using LolTeam.Client.Services;
+using LolTeam.Client.Services.Collection;
+using LolTeam.Client.Services.Server;
 
 namespace LolTeam.Client.ViewModels
 {
@@ -12,21 +14,24 @@ namespace LolTeam.Client.ViewModels
         private readonly INavigationService Navigation;
         private readonly ILocalizer Localizer;
         private readonly SettingsViewModel Settings;
+        private readonly TeamSettingsViewModel TeamSettings;
         private readonly Dictionary<ScreenId, PlaceholderViewModel> Placeholders=new Dictionary<ScreenId, PlaceholderViewModel>();
         private bool MenuOpen;
         private object CurrentContent;
 
-        public MainWindowViewModel(INavigationService Navigation, ILocalizer Localizer, SettingsViewModel Settings)
+        public MainWindowViewModel(INavigationService Navigation, ILocalizer Localizer, SettingsViewModel Settings, TeamSettingsViewModel TeamSettings, ICollectionService Collection, IServerClient Server)
         {
 
             this.Navigation=Navigation;
             this.Localizer=Localizer;
             this.Settings=Settings;
+            this.TeamSettings=TeamSettings;
 
-            Header=new HeaderViewModel(Localizer, Navigation, ()=>IsMenuOpen=!IsMenuOpen);
+            Header=new HeaderViewModel(Localizer, Navigation, ()=>IsMenuOpen=!IsMenuOpen, Collection, Server);
             Menu=new MenuViewModel(Navigation, Localizer);
             CurrentContent=GetContent(Navigation.Current);
             Navigation.CurrentChanged+=(Sender, Arguments)=>SetContentRefreshed();
+            TeamSettings.SignedInChanged+=(Sender, Arguments)=>Header.SetRefreshStateRefreshed();
 
         }// Builds the parts and follows navigation.
 
@@ -70,6 +75,9 @@ namespace LolTeam.Client.ViewModels
 
             if(Screen==ScreenId.Settings)
                 return Settings;
+
+            if(Screen==ScreenId.TeamSettings)
+                return TeamSettings;
 
             if(!Placeholders.TryGetValue(Screen, out PlaceholderViewModel? Placeholder))
             {

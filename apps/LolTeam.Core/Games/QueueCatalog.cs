@@ -45,6 +45,26 @@ namespace LolTeam.Core.Games
 
         }// The definition, or null when the queue is unknown.
 
+        public IReadOnlyList<int> GetQueueIds(QueueKind Kind)
+        {
+
+            List<QueueDefinition> All=new List<QueueDefinition>(Definitions.Values);
+            List<int> Identifiers=new List<int>();
+
+            for(int Index=0; Index<All.Count; Index++)
+            {
+
+                if(All[Index].Kind==Kind)
+                    Identifiers.Add(All[Index].QueueId);
+
+            }
+
+            Identifiers.Sort();
+
+            return Identifiers;
+
+        }// Identifiers of every queue of a kind, in ascending order (empty when there is none).
+
         public static QueueCatalog GetFromJson(string Json)
         {
 

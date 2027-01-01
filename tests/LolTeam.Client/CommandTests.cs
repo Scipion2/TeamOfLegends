@@ -48,7 +48,7 @@ namespace LolTeam.Client.Tests
         {
 
             TaskCompletionSource Gate=new TaskCompletionSource();
-            using AsyncRelayCommand Command=new AsyncRelayCommand(async CancelToken=>await Gate.Task);
+            AsyncRelayCommand Command=new AsyncRelayCommand(async CancelToken=>await Gate.Task);
 
             Task Run=Command.RunAsync();
 
@@ -71,7 +71,7 @@ namespace LolTeam.Client.Tests
             int Starts=0;
             TaskCompletionSource Gate=new TaskCompletionSource();
 
-            using AsyncRelayCommand Command=new AsyncRelayCommand(async CancelToken=>
+            AsyncRelayCommand Command=new AsyncRelayCommand(async CancelToken=>
             {
 
                 Starts++;
@@ -94,7 +94,7 @@ namespace LolTeam.Client.Tests
         public async Task AsyncCommandCanBeCancelledWithoutError()
         {
 
-            using AsyncRelayCommand Command=new AsyncRelayCommand(async CancelToken=>await Task.Delay(Timeout.Infinite, CancelToken));
+            AsyncRelayCommand Command=new AsyncRelayCommand(async CancelToken=>await Task.Delay(Timeout.Infinite, CancelToken));
 
             Task Run=Command.RunAsync();
 
@@ -112,7 +112,7 @@ namespace LolTeam.Client.Tests
 
             int Calls=0;
 
-            using AsyncRelayCommand Command=new AsyncRelayCommand(CancelToken=>
+            AsyncRelayCommand Command=new AsyncRelayCommand(CancelToken=>
             {
 
                 Calls++;
@@ -140,7 +140,7 @@ namespace LolTeam.Client.Tests
         public async Task AsyncCommandRespectsItsCondition()
         {
 
-            using AsyncRelayCommand Command=new AsyncRelayCommand(CancelToken=>Task.CompletedTask, ()=>false);
+            AsyncRelayCommand Command=new AsyncRelayCommand(CancelToken=>Task.CompletedTask, ()=>false);
 
             Assert.False(Command.CanExecute(null));
 
