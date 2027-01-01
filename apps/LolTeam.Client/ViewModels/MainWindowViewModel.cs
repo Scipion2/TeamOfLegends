@@ -16,11 +16,12 @@ namespace LolTeam.Client.ViewModels
         private readonly SettingsViewModel Settings;
         private readonly TeamSettingsViewModel TeamSettings;
         private readonly GlobalStatsViewModel GlobalStats;
+        private readonly DetailedStatsViewModel DetailedStats;
         private readonly Dictionary<ScreenId, PlaceholderViewModel> Placeholders=new Dictionary<ScreenId, PlaceholderViewModel>();
         private bool MenuOpen;
         private object CurrentContent;
 
-        public MainWindowViewModel(INavigationService Navigation, ILocalizer Localizer, SettingsViewModel Settings, TeamSettingsViewModel TeamSettings, GlobalStatsViewModel GlobalStats, ICollectionService Collection, IServerClient Server)
+        public MainWindowViewModel(INavigationService Navigation, ILocalizer Localizer, SettingsViewModel Settings, TeamSettingsViewModel TeamSettings, GlobalStatsViewModel GlobalStats, DetailedStatsViewModel DetailedStats, ICollectionService Collection, IServerClient Server)
         {
 
             this.Navigation=Navigation;
@@ -28,6 +29,7 @@ namespace LolTeam.Client.ViewModels
             this.Settings=Settings;
             this.TeamSettings=TeamSettings;
             this.GlobalStats=GlobalStats;
+            this.DetailedStats=DetailedStats;
 
             Header=new HeaderViewModel(Localizer, Navigation, ()=>IsMenuOpen=!IsMenuOpen, Collection, Server);
             Menu=new MenuViewModel(Navigation, Localizer);
@@ -83,6 +85,9 @@ namespace LolTeam.Client.ViewModels
 
             if(Screen==ScreenId.GlobalStats)
                 return GlobalStats;
+
+            if(Screen==ScreenId.DetailedStats)
+                return DetailedStats;
 
             if(!Placeholders.TryGetValue(Screen, out PlaceholderViewModel? Placeholder))
             {

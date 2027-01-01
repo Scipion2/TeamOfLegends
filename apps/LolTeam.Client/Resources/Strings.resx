@@ -107,4 +107,17 @@
   <data name="Stat.GoldPerMinute" xml:space="preserve"><value>Or par minute</value></data>
   <data name="Stat.GoldShare" xml:space="preserve"><value>Part de l'or</value></data>
   <data name="Stat.VisionScorePerMinute" xml:space="preserve"><value>Vision par minute</value></data>
+  <data name="DetailedStats.Statistic" xml:space="preserve"><value>Statistique</value></data>
+  <data name="DetailedStats.ChartType" xml:space="preserve"><value>Type de graphique</value></data>
+  <data name="DetailedStats.Others" xml:space="preserve"><value>Autres</value></data>
+  <data name="DetailedStats.Kind.BarsByPlayer" xml:space="preserve"><value>Barres : une par joueur</value></data>
+  <data name="DetailedStats.Kind.LineOverTime" xml:space="preserve"><value>Courbe dans le temps</value></data>
+  <data name="DetailedStats.Kind.BarsByChampion" xml:space="preserve"><value>Barres : une par champion</value></data>
+  <data name="DetailedStats.Kind.PieByChampion" xml:space="preserve"><value>Camembert : parties par champion</value></data>
+  <data name="DetailedStats.Kind.PieByPlayer" xml:space="preserve"><value>Camembert : parties par joueur</value></data>
+  <data name="DetailedStats.ChartTitle.BarsByPlayer" xml:space="preserve"><value>{0} par joueur (nombre de parties entre parenthèses)</value></data>
+  <data name="DetailedStats.ChartTitle.LineOverTime" xml:space="preserve"><value>{0} par semaine (lundi de la semaine en abscisse)</value></data>
+  <data name="DetailedStats.ChartTitle.BarsByChampion" xml:space="preserve"><value>{0} par champion (les 10 plus joués, nombre de parties entre parenthèses)</value></data>
+  <data name="DetailedStats.ChartTitle.PieByChampion" xml:space="preserve"><value>Répartition des parties par champion</value></data>
+  <data name="DetailedStats.ChartTitle.PieByPlayer" xml:space="preserve"><value>Répartition des parties par joueur</value></data>
 </root>

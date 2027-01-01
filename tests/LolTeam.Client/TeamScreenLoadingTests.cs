@@ -3,8 +3,10 @@ using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using LolTeam.Client.Charts;
 using LolTeam.Client.Tests.Support;
 using LolTeam.Client.Views;
 using Xunit;
@@ -81,6 +83,81 @@ namespace LolTeam.Client.Tests
             Assert.Contains("Par joueur", Texts);
 
         }// Real window: no database yet, so the screen says there is no game.
+
+        [Fact]
+        public void DetailedStatsScreenShowsTheChoicesAndTheEmptyMessage()
+        {
+
+            using TemporaryFolder Folder=new TemporaryFolder();
+
+            List<string> Texts=WindowLoadingTests.GetOnUiThread(()=>
+            {
+
+                using AppServices Services=AppServices.Create(Folder.GetFile("settings.json"), Folder.GetFile("data.db"));
+                MainWindow Window=new MainWindow { DataContext=Services.MainWindow };
+
+                Window.Show();
+                Services.MainWindow.Menu.Items[4].OpenCommand.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                List<string> Found=new List<string>();
+
+                GetTexts(Window, Found);
+                Window.Close();
+
+                return Found;
+
+            });
+
+            Assert.Contains("Statistiques fines", Texts);
+            Assert.Contains("Type de graphique", Texts);
+            Assert.Contains("Statistique", Texts);
+            Assert.Contains("Aucune partie pour ces critères.", Texts);
+
+        }// Real window: the two lists are there and, with no database, the screen says there is no game.
+
+        [Fact]
+        public void ChartsAreDrawnWithoutErrorForEachKind()
+        {
+
+            bool Drawn=WindowLoadingTests.GetOnUiThread(()=>
+            {
+
+                List<ChartItem> Items=new List<ChartItem>
+                {
+
+                    new ChartItem("Ahri (3)", 3, "3"),
+                    new ChartItem("Garen (1)", 1, "1"),
+                    new ChartItem("Autres", 0, "0"),
+
+                };
+
+                BarChartControl Bars=new BarChartControl { Items=Items };
+                LineChartControl Line=new LineChartControl { Items=Items };
+                PieChartControl Pie=new PieChartControl { Items=Items, OthersIndex=2 };
+                PieChartControl Single=new PieChartControl { Items=new List<ChartItem> { new ChartItem("Ahri", 5, "5") } };
+                PieChartControl Empty=new PieChartControl { Items=new List<ChartItem>() };
+                Control[] Controls={ Bars, Line, Pie, Single, Empty };
+
+                for(int Index=0; Index<Controls.Length; Index++)
+                {
+
+                    Controls[Index].Measure(new Size(640, 400));
+                    Controls[Index].Arrange(new Rect(0, 0, 640, Math.Max(10, Controls[Index].DesiredSize.Height)));
+
+                    using RenderTargetBitmap Bitmap=new RenderTargetBitmap(new PixelSize(640, (int)Math.Max(10, Controls[Index].DesiredSize.Height)));
+
+                    Bitmap.Render(Controls[Index]);
+
+                }
+
+                return true;
+
+            });
+
+            Assert.True(Drawn);
+
+        }// Every chart control draws real entries, a single slice and an empty list without throwing.
 
         private static void GetTexts(Control Root, List<string> Found)
         {
