@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             xmlns:views="using:LolTeam.Client.Views"
+             xmlns:charts="using:LolTeam.Client.Charts"
+             x:Class="LolTeam.Client.Views.DetailedStatsView"
+             x:DataType="vm:DetailedStatsViewModel">
+
+  <ScrollViewer HorizontalScrollBarVisibility="Auto">
+
+    <StackPanel>
+
+      <TextBlock Text="{Binding Title}" Classes="Title" />
+
+      <views:StatsFilterView DataContext="{Binding Filter}" />
+
+      <WrapPanel Margin="0,12,0,0">
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding KindLabel}" Classes="Label" />
+          <ComboBox ItemsSource="{Binding KindChoices}" SelectedIndex="{Binding SelectedKindIndex}" MinWidth="260" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,24,8" IsVisible="{Binding IsStatisticChosen}">
+          <TextBlock Text="{Binding StatisticLabel}" Classes="Label" />
+          <ComboBox ItemsSource="{Binding StatisticChoices}" SelectedIndex="{Binding SelectedStatisticIndex}" MinWidth="260" />
+        </StackPanel>
+
+      </WrapPanel>
+
+      <TextBlock Text="{Binding Status}" Classes="Hint" Margin="0,4,0,0" TextWrapping="Wrap" />
+
+      <TextBlock Text="{Binding ChartTitle}" Classes="Label" Margin="0,16,0,8" />
+
+      <charts:BarChartControl Items="{Binding ChartItems}" IsVisible="{Binding IsBarChart}" />
+      <charts:LineChartControl Items="{Binding ChartItems}" IsVisible="{Binding IsLineChart}" />
+      <charts:PieChartControl Items="{Binding ChartItems}" OthersIndex="{Binding OthersIndex}" IsVisible="{Binding IsPieChart}" />
+
+    </StackPanel>
+
+  </ScrollViewer>
+
+</UserControl>

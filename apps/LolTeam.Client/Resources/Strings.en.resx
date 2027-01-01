@@ -107,4 +107,17 @@
   <data name="Stat.GoldPerMinute" xml:space="preserve"><value>Gold per minute</value></data>
   <data name="Stat.GoldShare" xml:space="preserve"><value>Gold share</value></data>
   <data name="Stat.VisionScorePerMinute" xml:space="preserve"><value>Vision per minute</value></data>
+  <data name="DetailedStats.Statistic" xml:space="preserve"><value>Statistic</value></data>
+  <data name="DetailedStats.ChartType" xml:space="preserve"><value>Chart type</value></data>
+  <data name="DetailedStats.Others" xml:space="preserve"><value>Others</value></data>
+  <data name="DetailedStats.Kind.BarsByPlayer" xml:space="preserve"><value>Bars: one per player</value></data>
+  <data name="DetailedStats.Kind.LineOverTime" xml:space="preserve"><value>Line over time</value></data>
+  <data name="DetailedStats.Kind.BarsByChampion" xml:space="preserve"><value>Bars: one per champion</value></data>
+  <data name="DetailedStats.Kind.PieByChampion" xml:space="preserve"><value>Pie: games per champion</value></data>
+  <data name="DetailedStats.Kind.PieByPlayer" xml:space="preserve"><value>Pie: games per player</value></data>
+  <data name="DetailedStats.ChartTitle.BarsByPlayer" xml:space="preserve"><value>{0} per player (number of games in brackets)</value></data>
+  <data name="DetailedStats.ChartTitle.LineOverTime" xml:space="preserve"><value>{0} per week (Monday of the week on the horizontal axis)</value></data>
+  <data name="DetailedStats.ChartTitle.BarsByChampion" xml:space="preserve"><value>{0} per champion (the 10 most played, number of games in brackets)</value></data>
+  <data name="DetailedStats.ChartTitle.PieByChampion" xml:space="preserve"><value>Games per champion</value></data>
+  <data name="DetailedStats.ChartTitle.PieByPlayer" xml:space="preserve"><value>Games per player</value></data>
 </root>

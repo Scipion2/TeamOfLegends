@@ -23,7 +23,7 @@ namespace LolTeam.Client.Tests
         private MainWindowViewModel GetWindow()
         {
 
-            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), GetGlobalStats(Navigation, Localizer), Collection, Server);
+            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), GetGlobalStats(Navigation, Localizer), GetDetailedStats(Navigation, Localizer), Collection, Server);
 
         }// A window wired to the fakes.
 
@@ -33,6 +33,25 @@ namespace LolTeam.Client.Tests
             return new GlobalStatsViewModel(new FakeStatsSource(), ()=>new Dictionary<string, string>(), new StatsFilterViewModel(Localizer, TimeZoneInfo.Utc), Navigation, Localizer);
 
         }// A statistics screen on an empty fake source.
+
+        private static DetailedStatsViewModel GetDetailedStats(NavigationService Navigation, Localizer Localizer)
+        {
+
+            return new DetailedStatsViewModel(new FakeStatsSource(), ()=>new Dictionary<string, string>(), new StatsFilterViewModel(Localizer, TimeZoneInfo.Utc), Navigation, Localizer, TimeZoneInfo.Utc);
+
+        }// A detailed statistics screen on an empty fake source.
+
+        [Fact]
+        public void DetailedStatsEntryShowsTheDetailedScreen()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Window.Menu.Items[4].OpenCommand.Execute(null);
+
+            Assert.IsType<DetailedStatsViewModel>(Window.Content);
+
+        }// The fifth entry is the detailed statistics screen.
 
         [Fact]
         public void GlobalStatsEntryShowsTheStatisticsScreen()

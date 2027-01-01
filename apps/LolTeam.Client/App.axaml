@@ -23,6 +23,9 @@
     <DataTemplate DataType="vm:GlobalStatsViewModel">
       <views:GlobalStatsView />
     </DataTemplate>
+    <DataTemplate DataType="vm:DetailedStatsViewModel">
+      <views:DetailedStatsView />
+    </DataTemplate>
     <DataTemplate DataType="vm:PlaceholderViewModel">
       <views:PlaceholderView />
     </DataTemplate>

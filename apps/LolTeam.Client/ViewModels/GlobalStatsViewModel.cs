@@ -20,7 +20,6 @@ namespace LolTeam.Client.ViewModels
     {
 
         private const string NameColumnId="name";
-        private const int MaxPuuidTextLength=8;
 
         // Statistics shown as columns, in this order.
         private static readonly string[] ColumnStatIds={ "games", "winRate", "kda", "killParticipation", "creepScorePerMinute", "damagePerMinute", "visionScorePerMinute" };
@@ -239,7 +238,7 @@ namespace LolTeam.Client.ViewModels
             {
 
                 if(Seen.Add(Lines[Index].Puuid))
-                    Members.Add(new KeyValuePair<string, string>(Lines[Index].Puuid, GetPlayerName(Lines[Index].Puuid, Names)));
+                    Members.Add(new KeyValuePair<string, string>(Lines[Index].Puuid, PlayerNameFormatter.GetText(Lines[Index].Puuid, Names)));
 
                 Champions.Add(Lines[Index].ChampionName);
 
@@ -250,16 +249,6 @@ namespace LolTeam.Client.ViewModels
             Filter.SetChampions(Champions);
 
         }// The players and champions found in the games become the choices of the filter.
-
-        private static string GetPlayerName(string Puuid, IReadOnlyDictionary<string, string> Names)
-        {
-
-            if(Names.TryGetValue(Puuid, out string? Name))
-                return Name;
-
-            return Puuid.Length<=MaxPuuidTextLength ? Puuid : Puuid.Substring(0, MaxPuuidTextLength);
-
-        }// The Riot ID of a member, or the start of the identifier when the team is not known (not signed in).
 
         private void SetDisplayed()
         {
@@ -321,7 +310,7 @@ namespace LolTeam.Client.ViewModels
                 for(int ColumnIndex=0; ColumnIndex<ColumnStatIds.Length; ColumnIndex++)
                     Cells.Add(GetText(ColumnStatIds[ColumnIndex], Sorted[Index].Value));
 
-                Rows.Add(new TableRowViewModel(GetPlayerName(Sorted[Index].Key, Names), Cells));
+                Rows.Add(new TableRowViewModel(PlayerNameFormatter.GetText(Sorted[Index].Key, Names), Cells));
 
             }
 
@@ -336,7 +325,7 @@ namespace LolTeam.Client.ViewModels
             int Result;
 
             if(SortId==NameColumnId)
-                Result=string.Compare(GetPlayerName(Left.Key, Names), GetPlayerName(Right.Key, Names), StringComparison.OrdinalIgnoreCase);
+                Result=string.Compare(PlayerNameFormatter.GetText(Left.Key, Names), PlayerNameFormatter.GetText(Right.Key, Names), StringComparison.OrdinalIgnoreCase);
             else
                 Result=GetValue(SortId, Left.Value).CompareTo(GetValue(SortId, Right.Value));
 
@@ -344,7 +333,7 @@ namespace LolTeam.Client.ViewModels
                 Result=-Result;
 
             // Equal values: alphabetical order, so that the table does not jump around.
-            return Result!=0 ? Result : string.Compare(GetPlayerName(Left.Key, Names), GetPlayerName(Right.Key, Names), StringComparison.OrdinalIgnoreCase);
+            return Result!=0 ? Result : string.Compare(PlayerNameFormatter.GetText(Left.Key, Names), PlayerNameFormatter.GetText(Right.Key, Names), StringComparison.OrdinalIgnoreCase);
 
         }// Order of two players for the current sort.
 
