@@ -13,6 +13,13 @@
 
       <views:StatsFilterView DataContext="{Binding Filter}" />
 
+      <StackPanel Orientation="Horizontal" Margin="0,12,0,0" IsVisible="{Binding IsExportAvailable}">
+        <Button Content="{Binding ExportLabel}" Click="OnExportClick" />
+        <TextBlock Text="{Binding ExportStatus}" Classes="Hint" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel x:Name="Results">
+
       <TextBlock Text="{Binding Status}" Classes="Hint" Margin="0,12,0,0" TextWrapping="Wrap" />
 
       <ItemsControl ItemsSource="{Binding Cards}" Margin="0,12,0,0">
@@ -70,6 +77,8 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
+
+      </StackPanel>
 
     </StackPanel>
 

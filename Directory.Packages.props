@@ -16,6 +16,12 @@
     <PackageVersion Include="Avalonia.Headless" Version="12.2.2" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
 
+    <!-- PDF export. 6.2.4 is the last MIT release: from 6.5.0 PDFsharp is AGPL or commercial (see decision record 0006), so do not raise this version without a new decision. -->
+    <PackageVersion Include="PDFsharp" Version="6.2.4" />
+
+    <!-- Transitive dependency of PDFsharp, raised above the version that has known vulnerabilities (NuGet audit). -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+
     <!-- Tests -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>

@@ -1,6 +1,7 @@
 // The filters shared by the statistics screens: period, queues, players, positions, champion, substitutes and remakes.
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Windows.Input;
 using LolTeam.Client.Services;
 using LolTeam.Contracts.Enums;
@@ -20,13 +21,14 @@ namespace LolTeam.Client.ViewModels
         private List<FilterOptionViewModel> PlayerOptions=new List<FilterOptionViewModel>();
         private List<string> ChampionList=new List<string>();
         private IReadOnlyList<string> Champions=new List<string>();
-        private IReadOnlyList<string> Substitutes=new List<string>();
+        private List<string> Substitutes=new List<string>();
         private DateTime? From;
         private DateTime? To;
         private int ChampionIndex;
         private int SubstituteIndex;
         private bool Remakes;
         private string StatusText=string.Empty;
+        private StatsFilter AppliedFilter=new StatsFilter();
 
         public StatsFilterViewModel(ILocalizer Localizer, TimeZoneInfo? Zone=null)
         {
@@ -60,6 +62,7 @@ namespace LolTeam.Client.ViewModels
             ApplyCommand=new RelayCommand(SetApplied);
             ResetCommand=new RelayCommand(SetReset);
             SetChoicesBuilt();
+            AppliedFilter=GetFilter();
             Localizer.LanguageChanged+=(Sender, Arguments)=>SetTextsRefreshed();
 
         }// Builds the fixed options (queues, positions) and the choice lists; everything starts unrestricted.
@@ -385,6 +388,46 @@ namespace LolTeam.Client.ViewModels
 
         }// The filter the aggregation code understands; "everything selected" means "no restriction".
 
+        public IReadOnlyList<string> GetSummaryLines()
+        {
+
+            // Built from the filter that was last applied (what the numbers on screen use), not from the boxes that the user may have changed since.
+            List<string> Lines=new List<string>();
+            string? FromText=AppliedFilter.From?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            string? ToText=AppliedFilter.To?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+            if(FromText is not null && ToText is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.PeriodBoth", FromText, ToText));
+            else if(FromText is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.PeriodFrom", FromText));
+            else if(ToText is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.PeriodTo", ToText));
+
+            if(AppliedFilter.QueueKinds is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.Queues", GetJoined(GetQueueLabels(AppliedFilter.QueueKinds))));
+
+            if(AppliedFilter.Positions is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.Positions", GetJoined(GetPositionLabels(AppliedFilter.Positions))));
+
+            if(AppliedFilter.Puuids is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.Players", GetJoined(GetPlayerLabels(AppliedFilter.Puuids))));
+
+            if(AppliedFilter.ChampionNames is not null)
+                Lines.Add(Localizer.GetText("Filter.Summary.Champion", GetJoined(new List<string>(AppliedFilter.ChampionNames))));
+
+            if(AppliedFilter.SubstituteDisplay!=SubstituteDisplay.All)
+                Lines.Add(Localizer.GetText("Filter.Summary.Substitutes", Substitutes[(int)AppliedFilter.SubstituteDisplay]));
+
+            if(AppliedFilter.IncludeRemakes)
+                Lines.Add(Localizer.GetText("Filter.Summary.Remakes"));
+
+            if(Lines.Count==0)
+                Lines.Add(Localizer.GetText("Filter.Summary.None"));
+
+            return Lines;
+
+        }// One text per restriction of the last applied filter, for the header of the PDF export.
+
         public void SetPlayers(IReadOnlyList<KeyValuePair<string, string>> Members)
         {
 
@@ -441,6 +484,64 @@ namespace LolTeam.Client.ViewModels
             SetChampionChoicesBuilt();
 
         }// Replaces the champion list; the chosen champion stays chosen when it is still there.
+
+        private static string GetJoined(List<string> Labels)
+        {
+
+            return string.Join(", ", Labels);
+
+        }// Labels separated by commas.
+
+        private List<string> GetQueueLabels(IReadOnlySet<QueueKind> Kinds)
+        {
+
+            List<string> Labels=new List<string>();
+
+            for(int Index=0; Index<FilterQueueKinds.Length; Index++)
+            {
+
+                if(Kinds.Contains(FilterQueueKinds[Index]))
+                    Labels.Add(Queues[Index].Label);
+
+            }
+
+            return Labels;
+
+        }// Names of the chosen queues, in the order of the filter.
+
+        private List<string> GetPositionLabels(IReadOnlySet<GamePosition> Chosen)
+        {
+
+            List<string> Labels=new List<string>();
+
+            for(int Index=0; Index<FilterPositions.Length; Index++)
+            {
+
+                if(Chosen.Contains(FilterPositions[Index]))
+                    Labels.Add(Positions[Index].Label);
+
+            }
+
+            return Labels;
+
+        }// Names of the chosen positions, in the order of the filter.
+
+        private List<string> GetPlayerLabels(IReadOnlySet<string> Chosen)
+        {
+
+            List<string> Labels=new List<string>();
+
+            for(int Index=0; Index<PlayerOptions.Count; Index++)
+            {
+
+                if(Chosen.Contains(PlayerOptions[Index].Key))
+                    Labels.Add(PlayerOptions[Index].Label);
+
+            }
+
+            return Labels;
+
+        }// Names of the chosen players that are still in the list.
 
         private DateTimeOffset? GetStartOfDay(DateTime? Day)
         {
@@ -530,6 +631,7 @@ namespace LolTeam.Client.ViewModels
             }
 
             Status=string.Empty;
+            AppliedFilter=GetFilter();
             Applied?.Invoke(this, EventArgs.Empty);
 
         }// Tells the screen to recompute, unless the period is wrong.

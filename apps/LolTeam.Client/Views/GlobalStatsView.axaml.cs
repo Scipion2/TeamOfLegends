@@ -1,6 +1,8 @@
-// Code behind of the global statistics screen: nothing to add, the XAML does it all.
+// Code behind of the global statistics screen: only the export button (the window-related part of the PDF export).
 using System;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
+using LolTeam.Client.ViewModels;
 
 namespace LolTeam.Client.Views
 {
@@ -14,6 +16,14 @@ namespace LolTeam.Client.Views
             InitializeComponent();
 
         }// Loads the XAML.
+
+        private async void OnExportClick(object? Sender, RoutedEventArgs Arguments)
+        {
+
+            if(DataContext is IPdfExportable Source)
+                await PdfExportAction.SetExportedAsync(this, Results, Source);
+
+        }// The export button: the picture of the results goes to the PDF.
 
     }
 

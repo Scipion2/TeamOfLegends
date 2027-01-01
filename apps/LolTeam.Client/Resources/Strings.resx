@@ -120,4 +120,19 @@
   <data name="DetailedStats.ChartTitle.BarsByChampion" xml:space="preserve"><value>{0} par champion (les 10 plus joués, nombre de parties entre parenthèses)</value></data>
   <data name="DetailedStats.ChartTitle.PieByChampion" xml:space="preserve"><value>Répartition des parties par champion</value></data>
   <data name="DetailedStats.ChartTitle.PieByPlayer" xml:space="preserve"><value>Répartition des parties par joueur</value></data>
+  <data name="Filter.Summary.None" xml:space="preserve"><value>Aucun filtre : toutes les parties sont comptées</value></data>
+  <data name="Filter.Summary.PeriodBoth" xml:space="preserve"><value>Période : du {0} au {1}</value></data>
+  <data name="Filter.Summary.PeriodFrom" xml:space="preserve"><value>Période : depuis le {0}</value></data>
+  <data name="Filter.Summary.PeriodTo" xml:space="preserve"><value>Période : jusqu'au {0}</value></data>
+  <data name="Filter.Summary.Queues" xml:space="preserve"><value>Files : {0}</value></data>
+  <data name="Filter.Summary.Positions" xml:space="preserve"><value>Postes : {0}</value></data>
+  <data name="Filter.Summary.Players" xml:space="preserve"><value>Joueurs : {0}</value></data>
+  <data name="Filter.Summary.Champion" xml:space="preserve"><value>Champion : {0}</value></data>
+  <data name="Filter.Summary.Substitutes" xml:space="preserve"><value>Remplaçants : {0}</value></data>
+  <data name="Filter.Summary.Remakes" xml:space="preserve"><value>Les remakes sont comptés</value></data>
+  <data name="Pdf.Export" xml:space="preserve"><value>Exporter en PDF</value></data>
+  <data name="Pdf.Saved" xml:space="preserve"><value>PDF enregistré : {0}</value></data>
+  <data name="Pdf.Failed" xml:space="preserve"><value>L'export PDF a échoué : {0}</value></data>
+  <data name="Pdf.SaveDialogTitle" xml:space="preserve"><value>Enregistrer le PDF</value></data>
+  <data name="Pdf.FileType" xml:space="preserve"><value>Document PDF</value></data>
 </root>

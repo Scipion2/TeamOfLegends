@@ -18,7 +18,7 @@ using Microsoft.Data.Sqlite;
 namespace LolTeam.Client.ViewModels
 {
 
-    public sealed class DetailedStatsViewModel : ViewModelBase
+    public sealed class DetailedStatsViewModel : ViewModelBase, IPdfExportable
     {
 
         // Most slices of a pie (the others are gathered in one) and most champions of a bar chart.
@@ -42,9 +42,11 @@ namespace LolTeam.Client.ViewModels
         private int StatisticIndex;
         private int KindIndex;
         private int OthersPosition=-1;
+        private readonly StatsPdfExport? PdfExport;
         private string StatusText=string.Empty;
+        private string ExportStatusText=string.Empty;
 
-        public DetailedStatsViewModel(IStatsSource Source, Func<IReadOnlyDictionary<string, string>> GetMemberNames, StatsFilterViewModel Filter, INavigationService Navigation, ILocalizer Localizer, TimeZoneInfo? Zone=null)
+        public DetailedStatsViewModel(IStatsSource Source, Func<IReadOnlyDictionary<string, string>> GetMemberNames, StatsFilterViewModel Filter, INavigationService Navigation, ILocalizer Localizer, TimeZoneInfo? Zone=null, StatsPdfExport? PdfExport=null)
         {
 
             this.Source=Source;
@@ -52,6 +54,7 @@ namespace LolTeam.Client.ViewModels
             this.Filter=Filter;
             this.Navigation=Navigation;
             this.Localizer=Localizer;
+            this.PdfExport=PdfExport;
             this.Zone=Zone??TimeZoneInfo.Local;
 
             LoadCommand=new AsyncRelayCommand(SetLoadedAsync);
@@ -65,6 +68,114 @@ namespace LolTeam.Client.ViewModels
         public StatsFilterViewModel Filter { get; }
 
         public ICommand LoadCommand { get; }
+
+        public string ExportLabel
+        {
+
+            get
+            {
+
+                return Localizer.GetText("Pdf.Export");
+
+            }
+
+        }// Text of the export button.
+
+        public string ExportStatus
+        {
+
+            get
+            {
+
+                return ExportStatusText;
+
+            }
+
+        }// Result of the last export.
+
+        public bool IsExportAvailable
+        {
+
+            get
+            {
+
+                return PdfExport is not null;
+
+            }
+
+        }// The button is shown only when a PDF writer was given.
+
+        public string GetPdfFileName()
+        {
+
+            return PdfExport is null ? string.Empty : PdfExport.GetFileName(Title);
+
+        }// Suggested file name, with the title of the screen and the date.
+
+        public string ExportDialogTitle
+        {
+
+            get
+            {
+
+                return Localizer.GetText("Pdf.SaveDialogTitle");
+
+            }
+
+        }// Title of the "save as" window.
+
+        public string ExportFileTypeName
+        {
+
+            get
+            {
+
+                return Localizer.GetText("Pdf.FileType");
+
+            }
+
+        }// Name of the file type in the "save as" window.
+
+        public bool SetPdfWritten(byte[] Png, Stream Output)
+        {
+
+            if(PdfExport is null)
+                return false;
+
+            try
+            {
+
+                PdfExport.SetWritten(Title, Png, Output);
+
+                return true;
+
+            }
+            catch(Exception Error) when(Error is InvalidOperationException || Error is IOException || Error is NotSupportedException || Error is UnauthorizedAccessException)
+            {
+
+                SetExportFailed(Error.Message);
+
+                return false;
+
+            }
+
+        }// Writes the PDF; a failure is shown as a message instead of closing the application.
+
+        public void SetExportFailed(string Message)
+        {
+
+            ExportStatusText=Localizer.GetText("Pdf.Failed", Message);
+            RaisePropertyChanged(nameof(ExportStatus));
+
+        }// Shows why the export failed.
+
+        public void SetExportSaved(string FileName)
+        {
+
+            ExportStatusText=Localizer.GetText("Pdf.Saved", FileName);
+            RaisePropertyChanged(nameof(ExportStatus));
+
+        }// Shows the name of the saved file.
 
         public string Title
         {
@@ -531,6 +642,7 @@ namespace LolTeam.Client.ViewModels
 
             SetChoicesBuilt();
             RaisePropertyChanged(nameof(Title));
+            RaisePropertyChanged(nameof(ExportLabel));
             RaisePropertyChanged(nameof(StatisticLabel));
             RaisePropertyChanged(nameof(KindLabel));
             RaisePropertyChanged(nameof(StatisticChoices));
