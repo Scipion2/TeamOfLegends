@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Headless;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using LolTeam.Client.Tests.Support;
@@ -13,33 +12,9 @@ using Xunit;
 namespace LolTeam.Client.Tests
 {
 
+    [Collection("Headless Avalonia")]
     public sealed class TeamScreenLoadingTests
     {
-
-        private static readonly object Gate=new object();
-        private static bool Started;
-
-        private static T GetOnUiThread<T>(Func<T> Work)
-        {
-
-            lock(Gate)
-            {
-
-                if(!Started)
-                {
-
-                    if(Application.Current is null)
-                        AppBuilder.Configure<App>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
-
-                    Started=true;
-
-                }
-
-            }
-
-            return Dispatcher.UIThread.Invoke(Work);
-
-        }// Runs code on the UI thread, starting Avalonia if no other test did it.
 
         [Fact]
         public void TeamScreenShowsTheSignInFormAndTheTenPlacesAfterSignIn()
@@ -47,7 +22,7 @@ namespace LolTeam.Client.Tests
 
             using TemporaryFolder Folder=new TemporaryFolder();
 
-            List<string> Texts=GetOnUiThread(()=>
+            List<string> Texts=WindowLoadingTests.GetOnUiThread(()=>
             {
 
                 using AppServices Services=AppServices.Create(Folder.GetFile("settings.json"), Folder.GetFile("data.db"));

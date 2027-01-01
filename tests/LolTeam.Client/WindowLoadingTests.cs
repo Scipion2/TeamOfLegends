@@ -15,6 +15,7 @@ using Xunit;
 namespace LolTeam.Client.Tests
 {
 
+    [Collection("Headless Avalonia")]
     public sealed class WindowLoadingTests
     {
 
@@ -37,7 +38,7 @@ namespace LolTeam.Client.Tests
 
         }// Starts Avalonia once for all the tests, with a fake screen.
 
-        private static T GetOnUiThread<T>(Func<T> Work)
+        internal static T GetOnUiThread<T>(Func<T> Work)
         {
 
             SetHeadlessStarted();
