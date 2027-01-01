@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>ApiConnector</RootNamespace>
+    <Description>Generic JSON over HTTP client with authentication, rate limiting and retries. Knows nothing about any particular API.</Description>
+  </PropertyGroup>
+
+</Project>

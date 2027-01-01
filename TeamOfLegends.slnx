@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/libs/">
+    <Project Path="libs/ApiConnector/ApiConnector.csproj" />
+    <Project Path="libs/ApiDataBridge/ApiDataBridge.csproj" />
+    <Project Path="libs/AuthKit/AuthKit.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ApiConnector/ApiConnector.Tests.csproj" />
+    <Project Path="tests/ApiDataBridge/ApiDataBridge.Tests.csproj" />
+    <Project Path="tests/AuthKit/AuthKit.Tests.csproj" />
+  </Folder>
+</Solution>

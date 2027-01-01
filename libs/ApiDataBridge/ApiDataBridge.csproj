@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>ApiDataBridge</RootNamespace>
+    <Description>Asynchronous pipeline from a data source to a data sink, with checkpoints and recovery after failures.</Description>
+  </PropertyGroup>
+
+</Project>

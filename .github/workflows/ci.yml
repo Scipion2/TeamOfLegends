@@ -31,6 +31,9 @@ jobs:
       - name: Check coding standards
         run: bash scripts/CheckCodeStandards.sh
 
+      - name: Check project references
+        run: bash scripts/CheckProjectReferences.sh
+
   build-and-test:
     name: Build and test (${{ matrix.os }})
     needs: checks
@@ -72,4 +75,4 @@ jobs:
 
       - name: Test
         if: steps.detect.outputs.found == 'true'
-        run: dotnet test TeamOfLegends.slnx --configuration Release --no-build
+        run: dotnet test --solution TeamOfLegends.slnx --configuration Release --no-build

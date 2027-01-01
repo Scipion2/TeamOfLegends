@@ -17,3 +17,8 @@ CSharpFiles=$(printf '%s\n' "$Staged" | grep '\.cs$' || true)
 if [ -n "$CSharpFiles" ]; then
     printf '%s\n' "$CSharpFiles" | tr '\n' '\0' | (cd "$Root" && xargs -0 bash scripts/CheckCodeStandards.sh)
 fi
+
+# The reference rules only change when a project file changes.
+if printf '%s\n' "$Staged" | grep -q '\.csproj$'; then
+    (cd "$Root" && bash scripts/CheckProjectReferences.sh)
+fi
