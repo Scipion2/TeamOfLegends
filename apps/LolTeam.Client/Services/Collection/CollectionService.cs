@@ -168,7 +168,7 @@ namespace LolTeam.Client.Services.Collection
                     new PipelineOptions { Name="collection", RetryFilter=GetIsRetryable },
                     DelayFunction);
 
-                Progress<PipelineProgress> Reporter=new Progress<PipelineProgress>(Report=>SetStatus(CollectionState.Running, Report.ItemsWritten, null));
+                DirectProgress<PipelineProgress> Reporter=new DirectProgress<PipelineProgress>(Report=>SetStatus(CollectionState.Running, Report.ItemsWritten, null));
                 PipelineResult Result=await Pipeline.RunAsync(Reporter, CancelToken);
 
                 if(Result.Status==PipelineStatus.Cancelled)
