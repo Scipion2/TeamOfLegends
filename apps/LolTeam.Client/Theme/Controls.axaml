@@ -1,0 +1,39 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Buttons: gold on navy. -->
+  <Style Selector="Button">
+    <Setter Property="Background" Value="{StaticResource NavyLightBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Padding" Value="14,8" />
+    <Setter Property="CornerRadius" Value="4" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource GoldBrush}" />
+    <Setter Property="TextElement.Foreground" Value="{StaticResource NavyBrush}" />
+  </Style>
+
+  <!-- Titles and labels. -->
+  <Style Selector="TextBlock.Title">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource NavyBrush}" />
+    <Setter Property="Margin" Value="0,0,0,16" />
+  </Style>
+  <Style Selector="TextBlock.Label">
+    <Setter Property="Foreground" Value="{StaticResource GreyDarkBrush}" />
+    <Setter Property="Margin" Value="0,12,0,4" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.Hint">
+    <Setter Property="Foreground" Value="{StaticResource GreyMediumBrush}" />
+  </Style>
+
+  <!-- Side menu entries: wide, left aligned. -->
+  <Style Selector="Button.MenuEntry">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+  </Style>
+
+</Styles>

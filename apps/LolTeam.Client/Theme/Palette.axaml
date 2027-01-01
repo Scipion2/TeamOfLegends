@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Colours of the logo: navy, gold and cyan, with sober greys. -->
+  <Color x:Key="NavyColor">#0B1F3A</Color>
+  <Color x:Key="NavyLightColor">#15325C</Color>
+  <Color x:Key="GoldColor">#C8A951</Color>
+  <Color x:Key="CyanColor">#3FC1D9</Color>
+  <Color x:Key="GreyLightColor">#E6E9EE</Color>
+  <Color x:Key="GreyMediumColor">#8A94A6</Color>
+  <Color x:Key="GreyDarkColor">#2B3443</Color>
+
+  <SolidColorBrush x:Key="NavyBrush" Color="{StaticResource NavyColor}" />
+  <SolidColorBrush x:Key="NavyLightBrush" Color="{StaticResource NavyLightColor}" />
+  <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColor}" />
+  <SolidColorBrush x:Key="CyanBrush" Color="{StaticResource CyanColor}" />
+  <SolidColorBrush x:Key="GreyLightBrush" Color="{StaticResource GreyLightColor}" />
+  <SolidColorBrush x:Key="GreyMediumBrush" Color="{StaticResource GreyMediumColor}" />
+  <SolidColorBrush x:Key="GreyDarkBrush" Color="{StaticResource GreyDarkColor}" />
+
+</ResourceDictionary>

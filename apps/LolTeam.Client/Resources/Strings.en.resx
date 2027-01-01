@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu.Title" xml:space="preserve"><value>Menu</value></data>
+  <data name="Menu.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Menu.Database" xml:space="preserve"><value>Database browser</value></data>
+  <data name="Menu.GlobalStats" xml:space="preserve"><value>Global statistics</value></data>
+  <data name="Menu.DetailedStats" xml:space="preserve"><value>Detailed statistics</value></data>
+  <data name="Menu.Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Header.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Header.Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Header.UpdateAvailable" xml:space="preserve"><value>New version available</value></data>
+  <data name="Placeholder.ComingSoon" xml:space="preserve"><value>Coming soon</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Interface language</value></data>
+  <data name="Settings.Region" xml:space="preserve"><value>Region of the Riot accounts</value></data>
+  <data name="Settings.DatabasePath" xml:space="preserve"><value>Database location</value></data>
+  <data name="Settings.Queues" xml:space="preserve"><value>Game queues to collect</value></data>
+  <data name="Settings.Queue.SoloQueue" xml:space="preserve"><value>Ranked solo/duo</value></data>
+  <data name="Settings.Queue.Flex" xml:space="preserve"><value>Ranked flex</value></data>
+  <data name="Settings.Queue.Clash" xml:space="preserve"><value>Clash</value></data>
+  <data name="Settings.Queue.Tournament" xml:space="preserve"><value>Tournament (5 vs 5)</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Settings.SaveFailed" xml:space="preserve"><value>Saving failed: {0}</value></data>
+  <data name="Settings.PathRequired" xml:space="preserve"><value>The database location cannot be empty.</value></data>
+</root>

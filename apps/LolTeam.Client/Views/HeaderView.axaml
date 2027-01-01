@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             x:Class="LolTeam.Client.Views.HeaderView"
+             x:DataType="vm:HeaderViewModel">
+
+  <Border Background="{StaticResource NavyBrush}" Padding="16,10">
+
+    <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+
+      <TextBlock Grid.Column="0" Text="{Binding AppName}" Foreground="{StaticResource GoldBrush}" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+
+      <TextBlock Grid.Column="1" Text="{Binding Version}" Foreground="{StaticResource GreyMediumBrush}" Margin="10,0,0,0" VerticalAlignment="Center" />
+
+      <Ellipse Grid.Column="2" Width="12" Height="12" Margin="10,0,0,0" Fill="{StaticResource CyanBrush}" IsVisible="{Binding IsUpdateAvailable}" ToolTip.Tip="{Binding UpdateText}" VerticalAlignment="Center" />
+
+      <Button Grid.Column="4" Content="{Binding SettingsText}" Command="{Binding OpenSettingsCommand}" Margin="0,0,8,0" />
+
+      <Button Grid.Column="5" Content="{Binding MenuText}" Command="{Binding ToggleMenuCommand}" />
+
+    </Grid>
+
+  </Border>
+
+</UserControl>

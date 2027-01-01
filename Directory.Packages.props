@@ -9,6 +9,13 @@
     <!-- Libraries -->
     <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.26.0" />
 
+    <!-- Client -->
+    <PackageVersion Include="Avalonia" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.2" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+
     <!-- Tests -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
