@@ -63,4 +63,48 @@
   <data name="Team.SlotSaved" xml:space="preserve"><value>Enregistré.</value></data>
   <data name="Team.SlotCleared" xml:space="preserve"><value>Place vidée.</value></data>
   <data name="Team.SlotEmpty" xml:space="preserve"><value>(vide)</value></data>
+  <data name="Filter.Title" xml:space="preserve"><value>Filtres</value></data>
+  <data name="Filter.From" xml:space="preserve"><value>Du</value></data>
+  <data name="Filter.To" xml:space="preserve"><value>Au</value></data>
+  <data name="Filter.Queues" xml:space="preserve"><value>Files</value></data>
+  <data name="Filter.Positions" xml:space="preserve"><value>Postes</value></data>
+  <data name="Filter.Players" xml:space="preserve"><value>Joueurs</value></data>
+  <data name="Filter.Champion" xml:space="preserve"><value>Champion</value></data>
+  <data name="Filter.AllChampions" xml:space="preserve"><value>Tous les champions</value></data>
+  <data name="Filter.Substitutes" xml:space="preserve"><value>Remplaçants</value></data>
+  <data name="Filter.Substitute.All" xml:space="preserve"><value>Tous les joueurs</value></data>
+  <data name="Filter.Substitute.StartersOnly" xml:space="preserve"><value>Titulaires seulement</value></data>
+  <data name="Filter.Substitute.SubstitutesOnly" xml:space="preserve"><value>Remplaçants seulement</value></data>
+  <data name="Filter.IncludeRemakes" xml:space="preserve"><value>Compter les remakes</value></data>
+  <data name="Filter.Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Filter.Reset" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="Filter.InvalidPeriod" xml:space="preserve"><value>La date de début doit être avant la date de fin.</value></data>
+  <data name="Position.Top" xml:space="preserve"><value>Haut</value></data>
+  <data name="Position.Jungle" xml:space="preserve"><value>Jungle</value></data>
+  <data name="Position.Middle" xml:space="preserve"><value>Milieu</value></data>
+  <data name="Position.Bottom" xml:space="preserve"><value>Bas</value></data>
+  <data name="Position.Utility" xml:space="preserve"><value>Support</value></data>
+  <data name="Position.Unknown" xml:space="preserve"><value>Inconnu</value></data>
+  <data name="GlobalStats.Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="GlobalStats.Empty" xml:space="preserve"><value>Aucune partie pour ces critères.</value></data>
+  <data name="GlobalStats.Error" xml:space="preserve"><value>Lecture impossible : {0}</value></data>
+  <data name="GlobalStats.ByPlayer" xml:space="preserve"><value>Par joueur</value></data>
+  <data name="GlobalStats.Player" xml:space="preserve"><value>Joueur</value></data>
+  <data name="GlobalStats.WinLoss" xml:space="preserve"><value>{0} victoires, {1} défaites</value></data>
+  <data name="GlobalStats.Interval" xml:space="preserve"><value>Intervalle à 95 % : {0} à {1}</value></data>
+  <data name="Stat.Games" xml:space="preserve"><value>Parties</value></data>
+  <data name="Stat.Wins" xml:space="preserve"><value>Victoires</value></data>
+  <data name="Stat.Losses" xml:space="preserve"><value>Défaites</value></data>
+  <data name="Stat.WinRate" xml:space="preserve"><value>Taux de victoire</value></data>
+  <data name="Stat.Kda" xml:space="preserve"><value>KDA</value></data>
+  <data name="Stat.AverageKills" xml:space="preserve"><value>Éliminations par partie</value></data>
+  <data name="Stat.AverageDeaths" xml:space="preserve"><value>Morts par partie</value></data>
+  <data name="Stat.AverageAssists" xml:space="preserve"><value>Assistances par partie</value></data>
+  <data name="Stat.KillParticipation" xml:space="preserve"><value>Participation aux éliminations</value></data>
+  <data name="Stat.DamagePerMinute" xml:space="preserve"><value>Dégâts par minute</value></data>
+  <data name="Stat.DamageShare" xml:space="preserve"><value>Part des dégâts</value></data>
+  <data name="Stat.CreepScorePerMinute" xml:space="preserve"><value>Sbires par minute</value></data>
+  <data name="Stat.GoldPerMinute" xml:space="preserve"><value>Or par minute</value></data>
+  <data name="Stat.GoldShare" xml:space="preserve"><value>Part de l'or</value></data>
+  <data name="Stat.VisionScorePerMinute" xml:space="preserve"><value>Vision par minute</value></data>
 </root>

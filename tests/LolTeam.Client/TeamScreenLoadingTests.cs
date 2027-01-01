@@ -48,6 +48,40 @@ namespace LolTeam.Client.Tests
 
         }// The form is really there.
 
+        [Fact]
+        public void GlobalStatsScreenShowsTheFiltersAndTheEmptyMessage()
+        {
+
+            using TemporaryFolder Folder=new TemporaryFolder();
+
+            List<string> Texts=WindowLoadingTests.GetOnUiThread(()=>
+            {
+
+                using AppServices Services=AppServices.Create(Folder.GetFile("settings.json"), Folder.GetFile("data.db"));
+                MainWindow Window=new MainWindow { DataContext=Services.MainWindow };
+
+                Window.Show();
+                Services.MainWindow.Menu.Items[3].OpenCommand.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                List<string> Found=new List<string>();
+
+                GetTexts(Window, Found);
+                Window.Close();
+
+                return Found;
+
+            });
+
+            Assert.Contains("Statistiques globales", Texts);
+            Assert.Contains("Filtres", Texts);
+            Assert.Contains("Appliquer", Texts);
+            Assert.Contains("Réinitialiser", Texts);
+            Assert.Contains("Aucune partie pour ces critères.", Texts);
+            Assert.Contains("Par joueur", Texts);
+
+        }// Real window: no database yet, so the screen says there is no game.
+
         private static void GetTexts(Control Root, List<string> Found)
         {
 

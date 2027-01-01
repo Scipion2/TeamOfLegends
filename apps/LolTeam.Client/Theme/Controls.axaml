@@ -36,4 +36,36 @@
     <Setter Property="Margin" Value="0,0,0,4" />
   </Style>
 
+  <!-- Blocks, cards and tables of the statistics screens. -->
+  <Style Selector="Border.Panel">
+    <Setter Property="BorderBrush" Value="{StaticResource GreyMediumBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="12" />
+  </Style>
+  <Style Selector="Border.Card">
+    <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="16,10" />
+    <Setter Property="Margin" Value="0,0,12,12" />
+    <Setter Property="MinWidth" Value="190" />
+  </Style>
+  <Style Selector="TextBlock.CardValue">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource NavyBrush}" />
+  </Style>
+  <Style Selector="Button.ColumnHeader">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{StaticResource NavyBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="4,6" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="TextBlock.Cell">
+    <Setter Property="Padding" Value="4,6" />
+  </Style>
+
 </Styles>

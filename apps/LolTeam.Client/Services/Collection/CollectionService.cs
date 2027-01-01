@@ -29,7 +29,7 @@ namespace LolTeam.Client.Services.Collection
     {
 
         // Version of the format of the statistic lines. Increase it when GameLineBuilder changes: stored games are then rebuilt from their raw JSON.
-        public const int CurrentLinesVersion=1;
+        public const int CurrentLinesVersion=2;
 
         private const string LastSuccessName="collection.lastSuccess";
 

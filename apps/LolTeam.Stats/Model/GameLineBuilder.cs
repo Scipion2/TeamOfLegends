@@ -71,6 +71,7 @@ namespace LolTeam.Stats.Model
                     Puuid=Participant.Puuid,
                     Position=PositionMapping.GetPosition(Participant.TeamPosition),
                     ChampionId=Participant.ChampionId,
+                    ChampionName=Participant.ChampionName,
                     Win=Participant.Win,
                     Side=Participation.Side,
                     IsSubstitute=IsSubstitute,

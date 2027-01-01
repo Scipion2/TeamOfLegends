@@ -23,9 +23,28 @@ namespace LolTeam.Client.Tests
         private MainWindowViewModel GetWindow()
         {
 
-            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), Collection, Server);
+            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer), new TeamSettingsViewModel(Server, Store, Localizer), GetGlobalStats(Navigation, Localizer), Collection, Server);
 
         }// A window wired to the fakes.
+
+        private static GlobalStatsViewModel GetGlobalStats(NavigationService Navigation, Localizer Localizer)
+        {
+
+            return new GlobalStatsViewModel(new FakeStatsSource(), ()=>new Dictionary<string, string>(), new StatsFilterViewModel(Localizer, TimeZoneInfo.Utc), Navigation, Localizer);
+
+        }// A statistics screen on an empty fake source.
+
+        [Fact]
+        public void GlobalStatsEntryShowsTheStatisticsScreen()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Window.Menu.Items[3].OpenCommand.Execute(null);
+
+            Assert.IsType<GlobalStatsViewModel>(Window.Content);
+
+        }// The fourth entry is no longer a placeholder.
 
         [Fact]
         public void WindowStartsOnSettingsWithMenuClosed()

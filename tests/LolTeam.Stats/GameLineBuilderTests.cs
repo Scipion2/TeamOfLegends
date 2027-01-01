@@ -23,6 +23,7 @@ namespace LolTeam.Stats.Tests
                 TeamId=TeamId,
                 TeamPosition=Position,
                 ChampionId=Kills+100,
+                ChampionName="Champion"+Kills,
                 Win=TeamId==100,
                 Kills=Kills,
                 Deaths=1,
@@ -97,6 +98,7 @@ namespace LolTeam.Stats.Tests
             Assert.Equal(TeamSide.Blue, Mid.Side);
             Assert.True(Mid.Win);
             Assert.False(Mid.IsRemake);
+            Assert.Equal("Champion3", Mid.ChampionName);
             Assert.Equal(160, Mid.CreepScore);
             Assert.Equal(1800, Mid.DurationSeconds);
             Assert.Equal(15, Mid.TeamKills);

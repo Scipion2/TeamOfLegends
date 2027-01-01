@@ -96,6 +96,7 @@ namespace LolTeam.Client.Tests
             Assert.Equal(2, Result.NewMatches);
             Assert.Equal(10, Lines.Count);
             Assert.Equal(QueueKind.Flex, Lines[0].QueueKind);
+            Assert.StartsWith("Champ", Lines[0].ChampionName, StringComparison.Ordinal);
             Assert.Equal(CollectionService.CurrentLinesVersion, Lines[0].LinesVersion);
             Assert.Equal(2, (await GetRepository().GetOutdatedMatchIdsAsync(99, CancelToken)).Count);
 

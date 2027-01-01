@@ -63,4 +63,48 @@
   <data name="Team.SlotSaved" xml:space="preserve"><value>Saved.</value></data>
   <data name="Team.SlotCleared" xml:space="preserve"><value>Slot cleared.</value></data>
   <data name="Team.SlotEmpty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="Filter.Title" xml:space="preserve"><value>Filters</value></data>
+  <data name="Filter.From" xml:space="preserve"><value>From</value></data>
+  <data name="Filter.To" xml:space="preserve"><value>To</value></data>
+  <data name="Filter.Queues" xml:space="preserve"><value>Queues</value></data>
+  <data name="Filter.Positions" xml:space="preserve"><value>Positions</value></data>
+  <data name="Filter.Players" xml:space="preserve"><value>Players</value></data>
+  <data name="Filter.Champion" xml:space="preserve"><value>Champion</value></data>
+  <data name="Filter.AllChampions" xml:space="preserve"><value>All champions</value></data>
+  <data name="Filter.Substitutes" xml:space="preserve"><value>Substitutes</value></data>
+  <data name="Filter.Substitute.All" xml:space="preserve"><value>All players</value></data>
+  <data name="Filter.Substitute.StartersOnly" xml:space="preserve"><value>Starters only</value></data>
+  <data name="Filter.Substitute.SubstitutesOnly" xml:space="preserve"><value>Substitutes only</value></data>
+  <data name="Filter.IncludeRemakes" xml:space="preserve"><value>Count remakes</value></data>
+  <data name="Filter.Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Filter.Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Filter.InvalidPeriod" xml:space="preserve"><value>The first day must be before the last day.</value></data>
+  <data name="Position.Top" xml:space="preserve"><value>Top</value></data>
+  <data name="Position.Jungle" xml:space="preserve"><value>Jungle</value></data>
+  <data name="Position.Middle" xml:space="preserve"><value>Middle</value></data>
+  <data name="Position.Bottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="Position.Utility" xml:space="preserve"><value>Support</value></data>
+  <data name="Position.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="GlobalStats.Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="GlobalStats.Empty" xml:space="preserve"><value>No game for these criteria.</value></data>
+  <data name="GlobalStats.Error" xml:space="preserve"><value>Cannot read the games: {0}</value></data>
+  <data name="GlobalStats.ByPlayer" xml:space="preserve"><value>By player</value></data>
+  <data name="GlobalStats.Player" xml:space="preserve"><value>Player</value></data>
+  <data name="GlobalStats.WinLoss" xml:space="preserve"><value>{0} wins, {1} losses</value></data>
+  <data name="GlobalStats.Interval" xml:space="preserve"><value>95% interval: {0} to {1}</value></data>
+  <data name="Stat.Games" xml:space="preserve"><value>Games</value></data>
+  <data name="Stat.Wins" xml:space="preserve"><value>Wins</value></data>
+  <data name="Stat.Losses" xml:space="preserve"><value>Losses</value></data>
+  <data name="Stat.WinRate" xml:space="preserve"><value>Win rate</value></data>
+  <data name="Stat.Kda" xml:space="preserve"><value>KDA</value></data>
+  <data name="Stat.AverageKills" xml:space="preserve"><value>Kills per game</value></data>
+  <data name="Stat.AverageDeaths" xml:space="preserve"><value>Deaths per game</value></data>
+  <data name="Stat.AverageAssists" xml:space="preserve"><value>Assists per game</value></data>
+  <data name="Stat.KillParticipation" xml:space="preserve"><value>Kill participation</value></data>
+  <data name="Stat.DamagePerMinute" xml:space="preserve"><value>Damage per minute</value></data>
+  <data name="Stat.DamageShare" xml:space="preserve"><value>Damage share</value></data>
+  <data name="Stat.CreepScorePerMinute" xml:space="preserve"><value>Creep score per minute</value></data>
+  <data name="Stat.GoldPerMinute" xml:space="preserve"><value>Gold per minute</value></data>
+  <data name="Stat.GoldShare" xml:space="preserve"><value>Gold share</value></data>
+  <data name="Stat.VisionScorePerMinute" xml:space="preserve"><value>Vision per minute</value></data>
 </root>

@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             xmlns:views="using:LolTeam.Client.Views"
+             x:Class="LolTeam.Client.Views.GlobalStatsView"
+             x:DataType="vm:GlobalStatsViewModel">
+
+  <ScrollViewer HorizontalScrollBarVisibility="Auto">
+
+    <StackPanel>
+
+      <TextBlock Text="{Binding Title}" Classes="Title" />
+
+      <views:StatsFilterView DataContext="{Binding Filter}" />
+
+      <TextBlock Text="{Binding Status}" Classes="Hint" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+      <ItemsControl ItemsSource="{Binding Cards}" Margin="0,12,0,0">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:StatCardViewModel">
+            <Border Classes="Card">
+              <StackPanel>
+                <TextBlock Text="{Binding Label}" Classes="Hint" />
+                <TextBlock Text="{Binding Value}" Classes="CardValue" />
+                <TextBlock Text="{Binding Detail}" Classes="Hint" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="{Binding ByPlayerTitle}" Classes="Label" Margin="0,20,0,8" />
+
+      <ItemsControl ItemsSource="{Binding Columns}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:TableColumnViewModel">
+            <Button Content="{Binding Header}" Command="{Binding SortCommand}" Width="{Binding Width}" Classes="ColumnHeader" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <ItemsControl ItemsSource="{Binding Rows}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:TableRowViewModel">
+            <StackPanel Orientation="Horizontal" Classes="TableRow">
+              <TextBlock Text="{Binding Name}" Width="200" Classes="Cell" />
+              <ItemsControl ItemsSource="{Binding Cells}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding}" Width="120" Classes="Cell" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+    </StackPanel>
+
+  </ScrollViewer>
+
+</UserControl>

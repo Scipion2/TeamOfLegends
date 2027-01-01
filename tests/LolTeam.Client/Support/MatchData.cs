@@ -39,7 +39,7 @@ namespace LolTeam.Client.Tests.Support
             List<ParticipantDto> Participants=new List<ParticipantDto>();
 
             for(int Index=0; Index<5; Index++)
-                Participants.Add(new ParticipantDto { Puuid=Blue[Index], TeamId=100, TeamPosition="MIDDLE", ChampionId=10+Index, Win=true, Kills=Index+1, Deaths=1, Assists=2, GoldEarned=10000, TotalDamageDealtToChampions=20000 });
+                Participants.Add(new ParticipantDto { Puuid=Blue[Index], TeamId=100, TeamPosition="MIDDLE", ChampionId=10+Index, ChampionName="Champ"+Index, Win=true, Kills=Index+1, Deaths=1, Assists=2, GoldEarned=10000, TotalDamageDealtToChampions=20000 });
 
             for(int Index=0; Index<5; Index++)
                 Participants.Add(new ParticipantDto { Puuid="o"+Index, TeamId=200, TeamPosition="TOP", ChampionId=50+Index });

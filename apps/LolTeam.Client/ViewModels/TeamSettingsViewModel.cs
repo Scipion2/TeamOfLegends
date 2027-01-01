@@ -564,6 +564,18 @@ namespace LolTeam.Client.ViewModels
 
         }// Updates the sign-in state and tells the listeners.
 
+        public IReadOnlyDictionary<string, string> GetMemberNames()
+        {
+
+            Dictionary<string, string> Names=new Dictionary<string, string>();
+
+            for(int Index=0; CurrentTeam is not null && Index<CurrentTeam.Members.Count; Index++)
+                Names[CurrentTeam.Members[Index].Puuid]=CurrentTeam.Members[Index].GameName+"#"+CurrentTeam.Members[Index].TagLine;
+
+            return Names;
+
+        }// Riot ID of each member of the loaded team, by identifier (empty when signed out).
+
         private void SetTeamDisplayed(TeamDto? Team)
         {
 
