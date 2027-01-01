@@ -23,7 +23,8 @@ game review.
 
 - .NET 10 SDK.
 - Enable the repository hooks once per clone: `git config core.hooksPath .githooks`.
-- Coding standards are described in `docs/decisions` and checked by `scripts/CheckCodeStandards.sh` and the build.
+- Build and test: `dotnet build TeamOfLegends.slnx` then `dotnet test --solution TeamOfLegends.slnx`.
+- Coding standards are described in `docs/decisions` and checked by `scripts/CheckCodeStandards.sh` and the build; allowed references between projects are checked by `scripts/CheckProjectReferences.sh`.
 - Never commit secrets: see `SECURITY.md`.
 
 ## License
