@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LolTeam.Contracts</RootNamespace>
+    <Description>Objects exchanged between the Team of Legends client and server. Public: nothing secret may appear here.</Description>
+  </PropertyGroup>
+
+</Project>
