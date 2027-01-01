@@ -1,4 +1,4 @@
-// Selection of the lines to count. A null set means "no restriction". From is included, To is excluded.
+// Selection of the lines to count. A null set means "no restriction". From and To are both included.
 using System;
 using System.Collections.Generic;
 using LolTeam.Contracts.Enums;

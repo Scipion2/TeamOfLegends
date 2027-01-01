@@ -67,17 +67,27 @@ namespace LolTeam.Stats.Tests
         }// p2 was a substitute in one game.
 
         [Fact]
-        public void DateRangeIncludesFromAndExcludesTo()
+        public void DateRangeIncludesFromAndTo()
         {
 
             StatsFilter Filter=new StatsFilter { From=LineData.Start.AddDays(4), To=LineData.Start.AddDays(9) };
 
             AggregateStats Stats=Aggregator.GetAggregate(Lines, Filter);
 
-            Assert.Equal(1, Stats.Games);
-            Assert.Equal(0, Stats.Wins);
+            Assert.Equal(2, Stats.Games);
+            Assert.Equal(1, Stats.Wins);
 
-        }// The game on day 4 is kept, the one on day 9 is not.
+        }// The games on day 4 and day 9 are both kept.
+
+        [Fact]
+        public void DateRangeExcludesGamesOutsideTheBounds()
+        {
+
+            StatsFilter Filter=new StatsFilter { From=LineData.Start.AddDays(4).AddSeconds(1), To=LineData.Start.AddDays(9).AddSeconds(-1) };
+
+            Assert.Equal(0, Aggregator.GetAggregate(Lines, Filter).Games);
+
+        }// One second outside on each side.
 
         [Fact]
         public void FiltersAreCombined()

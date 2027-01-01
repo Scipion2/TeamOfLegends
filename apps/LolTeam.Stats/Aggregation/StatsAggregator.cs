@@ -103,7 +103,7 @@ namespace LolTeam.Stats.Aggregation
             if(Filter.From is not null && Line.GameStart<Filter.From.Value)
                 return false;
 
-            if(Filter.To is not null && Line.GameStart>=Filter.To.Value)
+            if(Filter.To is not null && Line.GameStart>Filter.To.Value)
                 return false;
 
             if(Filter.QueueKinds is not null && !Filter.QueueKinds.Contains(Line.QueueKind))
