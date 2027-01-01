@@ -27,4 +27,40 @@
   <data name="Settings.Saved" xml:space="preserve"><value>Settings saved.</value></data>
   <data name="Settings.SaveFailed" xml:space="preserve"><value>Saving failed: {0}</value></data>
   <data name="Settings.PathRequired" xml:space="preserve"><value>The database location cannot be empty.</value></data>
+  <data name="Menu.TeamSettings" xml:space="preserve"><value>Team</value></data>
+  <data name="Header.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Collection.Running" xml:space="preserve"><value>Collecting… {0} new games</value></data>
+  <data name="Collection.Completed" xml:space="preserve"><value>Collection finished: {0} new games</value></data>
+  <data name="Collection.Failed" xml:space="preserve"><value>Collection failed: {0}</value></data>
+  <data name="Collection.Cancelled" xml:space="preserve"><value>Collection cancelled</value></data>
+  <data name="Collection.NotSignedIn" xml:space="preserve"><value>Sign in to the server first</value></data>
+  <data name="Collection.NoTeam" xml:space="preserve"><value>No team yet: create it in the Team screen</value></data>
+  <data name="Team.Title" xml:space="preserve"><value>Team</value></data>
+  <data name="Team.ServerAddress" xml:space="preserve"><value>Server address</value></data>
+  <data name="Team.Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Team.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Team.SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Team.Register" xml:space="preserve"><value>Create an account</value></data>
+  <data name="Team.SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Team.SignedIn" xml:space="preserve"><value>Signed in.</value></data>
+  <data name="Team.Error" xml:space="preserve"><value>Server error: {0}</value></data>
+  <data name="Team.NetworkError" xml:space="preserve"><value>Server unreachable: {0}</value></data>
+  <data name="Team.AddressRequired" xml:space="preserve"><value>Enter the server address.</value></data>
+  <data name="Team.AddressInvalid" xml:space="preserve"><value>Invalid server address: it must start with http:// or https://.</value></data>
+  <data name="Team.CredentialsRequired" xml:space="preserve"><value>Login and password are required.</value></data>
+  <data name="Team.NoTeam" xml:space="preserve"><value>You do not have a team yet.</value></data>
+  <data name="Team.TeamName" xml:space="preserve"><value>Team name</value></data>
+  <data name="Team.CreateTeam" xml:space="preserve"><value>Create the team</value></data>
+  <data name="Team.TeamLoaded" xml:space="preserve"><value>Team: {0}</value></data>
+  <data name="Team.Slot.Player" xml:space="preserve"><value>Player {0}</value></data>
+  <data name="Team.Slot.Substitute" xml:space="preserve"><value>Substitute {0}</value></data>
+  <data name="Team.Slot.Coach" xml:space="preserve"><value>Coach</value></data>
+  <data name="Team.Slot.CoCoach" xml:space="preserve"><value>Co-coach {0}</value></data>
+  <data name="Team.RiotId" xml:space="preserve"><value>Riot ID (Name#TAG)</value></data>
+  <data name="Team.SetSlot" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Team.ClearSlot" xml:space="preserve"><value>Clear</value></data>
+  <data name="Team.RiotIdInvalid" xml:space="preserve"><value>Invalid Riot ID: write Name#TAG.</value></data>
+  <data name="Team.SlotSaved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Team.SlotCleared" xml:space="preserve"><value>Slot cleared.</value></data>
+  <data name="Team.SlotEmpty" xml:space="preserve"><value>(empty)</value></data>
 </root>

@@ -1,5 +1,6 @@
 // Starts the application: builds the services by hand, then shows the main window.
 using System;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -26,7 +27,12 @@ namespace LolTeam.Client
 
                 AppServices Services=AppServices.Create();
 
-                Desktop.MainWindow=new MainWindow { DataContext=Services.MainWindow };
+                MainWindow Window=new MainWindow { DataContext=Services.MainWindow };
+
+                // The update check starts once the window is visible, so it never delays the start.
+                Window.Opened+=async (Sender, Arguments)=>await Services.RunStartupAsync(CancellationToken.None);
+                Desktop.MainWindow=Window;
+                Desktop.Exit+=(Sender, Arguments)=>Services.Dispose();
 
             }
 

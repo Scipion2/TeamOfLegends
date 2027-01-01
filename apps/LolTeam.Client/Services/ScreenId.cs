@@ -8,6 +8,7 @@ namespace LolTeam.Client.Services
     {
 
         Settings,
+        TeamSettings,
         Database,
         GlobalStats,
         DetailedStats,

@@ -6,6 +6,9 @@
     <AssemblyName>TeamOfLegends</AssemblyName>
     <Description>Desktop client of Team of Legends.</Description>
 
+    <!-- Version shown in the header and compared with the latest GitHub release (without it the SDK would say 1.0.0). -->
+    <Version>0.1.0</Version>
+
     <!-- The neutral language of the resource files is French (the default language of the interface). -->
     <NeutralLanguage>fr</NeutralLanguage>
     <ApplicationIcon>Assets\Icon.ico</ApplicationIcon>

@@ -7,12 +7,12 @@ using System.Windows.Input;
 namespace LolTeam.Client.ViewModels
 {
 
-    public sealed class AsyncRelayCommand : ViewModelBase, ICommand, IDisposable
+    public sealed class AsyncRelayCommand : ViewModelBase, ICommand
     {
 
         private readonly Func<CancellationToken, Task> ExecuteFunction;
         private readonly Func<bool>? CanExecuteFunction;
-        private CancellationTokenSource? Cancellation;
+        private Action? CancelAction;
         private bool Running;
         private Exception? LastError;
 
@@ -70,14 +70,16 @@ namespace LolTeam.Client.ViewModels
             if(!CanExecute(null))
                 return;
 
-            Cancellation=new CancellationTokenSource();
+            using CancellationTokenSource Source=new CancellationTokenSource();
+
+            CancelAction=Source.Cancel;
             SetRunning(true);
             SetError(null);
 
             try
             {
 
-                await ExecuteFunction(Cancellation.Token);
+                await ExecuteFunction(Source.Token);
 
             }
             catch(OperationCanceledException)
@@ -97,25 +99,28 @@ namespace LolTeam.Client.ViewModels
             finally
             {
 
-                Cancellation.Dispose();
-                Cancellation=null;
+                CancelAction=null;
                 SetRunning(false);
 
             }
 
         }// Runs the method and waits for its end (the tests use this one).
 
-        public void Dispose()
-        {
-
-            Cancellation?.Dispose();
-
-        }// Releases the cancellation source of a run still in progress.
-
         public void Cancel()
         {
 
-            Cancellation?.Cancel();
+            try
+            {
+
+                CancelAction?.Invoke();
+
+            }
+            catch(ObjectDisposedException)
+            {
+
+                // The run ended at the same moment: there is nothing left to cancel.
+
+            }
 
         }// Asks the running method to stop.
 

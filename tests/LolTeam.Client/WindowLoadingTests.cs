@@ -123,7 +123,7 @@ namespace LolTeam.Client.Tests
                 MainWindow Window=new MainWindow { DataContext=Services.MainWindow };
 
                 Window.Show();
-                Services.MainWindow.Menu.Items[2].OpenCommand.Execute(null);
+                Services.MainWindow.Menu.Items[3].OpenCommand.Execute(null);
                 Services.Localizer.SetLanguage("en");
                 Dispatcher.UIThread.RunJobs();
 
