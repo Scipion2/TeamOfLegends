@@ -89,6 +89,53 @@ namespace LolTeam.Client.Tests
         }// Lookup by identifier.
 
         [Fact]
+        public async Task OpponentsAreStoredWithOrWithoutRankAndReadBackInOrder()
+        {
+
+            List<StoredOpponent> Opponents=new List<StoredOpponent>
+            {
+
+                new StoredOpponent(1, GamePosition.Jungle, "Lux", null),
+                new StoredOpponent(0, GamePosition.Top, "Garen", new StoredRank(RankTier.Master, 0, 120, Start)),
+
+            };
+
+            await Repository.SetMatchStoredAsync(GetMatch("M1", Start), GetLines("M1", Start), Opponents, CancelToken);
+
+            IReadOnlyList<StoredOpponent> Read=await Repository.GetOpponentsAsync("M1", CancelToken);
+
+            Assert.Equal(2, Read.Count);
+            Assert.Equal("Garen", Read[0].ChampionName);
+            Assert.Equal(new StoredRank(RankTier.Master, 0, 120, Start), Read[0].Rank);
+            Assert.Equal(GamePosition.Jungle, Read[1].Position);
+            Assert.Null(Read[1].Rank);
+
+        }// A rank that was not read stays unknown, it is not turned into "unranked".
+
+        [Fact]
+        public async Task StoringAGameAgainReplacesItsOpponents()
+        {
+
+            await Repository.SetMatchStoredAsync(GetMatch("M1", Start), GetLines("M1", Start), new List<StoredOpponent> { new StoredOpponent(0, GamePosition.Top, "Garen", null), new StoredOpponent(1, GamePosition.Jungle, "Lux", null) }, CancelToken);
+            await Repository.SetMatchStoredAsync(GetMatch("M1", Start), GetLines("M1", Start), new List<StoredOpponent> { new StoredOpponent(0, GamePosition.Top, "Zed", null) }, CancelToken);
+
+            Assert.Equal(1, GetCount("match_opponents"));
+            Assert.Equal("Zed", (await Repository.GetOpponentsAsync("M1", CancelToken))[0].ChampionName);
+
+        }// No leftover opponent from the first version.
+
+        [Fact]
+        public async Task StoringAGameAgainWithoutOpponentsRemovesThem()
+        {
+
+            await Repository.SetMatchStoredAsync(GetMatch("M1", Start), GetLines("M1", Start), new List<StoredOpponent> { new StoredOpponent(0, GamePosition.Top, "Garen", null) }, CancelToken);
+            await Repository.SetMatchStoredAsync(GetMatch("M1", Start), GetLines("M1", Start), CancelToken);
+
+            Assert.Empty(await Repository.GetOpponentsAsync("M1", CancelToken));
+
+        }// The short form stores no opponent.
+
+        [Fact]
         public async Task StoringTheSameGameTwiceGivesNoDuplicate()
         {
 

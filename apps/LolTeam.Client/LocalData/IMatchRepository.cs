@@ -13,7 +13,11 @@ namespace LolTeam.Client.LocalData
 
         Task<bool> IsMatchStoredAsync(string MatchId, CancellationToken CancelToken);// True when the game is already in the database.
 
-        Task SetMatchStoredAsync(StoredMatch Match, IReadOnlyList<PlayerGameLine> Lines, CancellationToken CancelToken);// Stores a game and its lines in one step; storing the same game again replaces it (no duplicate).
+        Task SetMatchStoredAsync(StoredMatch Match, IReadOnlyList<PlayerGameLine> Lines, CancellationToken CancelToken);// Stores a game and its lines in one step, with no opponent; storing the same game again replaces it (no duplicate).
+
+        Task SetMatchStoredAsync(StoredMatch Match, IReadOnlyList<PlayerGameLine> Lines, IReadOnlyList<StoredOpponent> Opponents, CancellationToken CancelToken);// Stores a game, its lines and its opponents in one step; storing the same game again replaces all three.
+
+        Task<IReadOnlyList<StoredOpponent>> GetOpponentsAsync(string MatchId, CancellationToken CancelToken);// Opponents of a game in lineup order; empty when none were stored.
 
         Task<IReadOnlyList<PlayerGameLine>> GetLinesAsync(DateTimeOffset? FirstDate, DateTimeOffset? LastDate, CancellationToken CancelToken);// Lines of the games between two dates (both included); other filters are applied by the statistics code.
 

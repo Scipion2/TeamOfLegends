@@ -15,6 +15,7 @@ namespace LolTeam.Contracts.Routes
         public const string RiotAccountByRiotId="riot/account/by-riot-id";
         public const string RiotMatchIds="riot/matches/ids";
         public const string RiotMatch="riot/matches/{matchId}";
+        public const string RiotSoloRank="riot/ranks/solo";
 
         public const string Teams="teams";
         public const string Team="teams/{id}";

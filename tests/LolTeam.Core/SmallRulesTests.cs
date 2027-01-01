@@ -29,6 +29,19 @@ namespace LolTeam.Core.Tests
 
         }// At least one year.
 
+        [Fact]
+        public void OpponentRanksAreWantedForGamesLessThanSevenDaysOld()
+        {
+
+            DateTimeOffset Now=new DateTimeOffset(2027, 1, 10, 12, 0, 0, TimeSpan.Zero);
+
+            Assert.True(CollectionPolicy.GetIsOpponentRankWanted(Now.AddDays(-6).AddHours(-23), Now));
+            Assert.False(CollectionPolicy.GetIsOpponentRankWanted(Now.AddDays(-7), Now));
+            Assert.False(CollectionPolicy.GetIsOpponentRankWanted(Now.AddDays(-30), Now));
+            Assert.True(CollectionPolicy.GetIsOpponentRankWanted(Now, Now));
+
+        }// Exactly seven days old is already too old.
+
         [Theory]
         [InlineData(PlatformRoute.Euw1, RegionalRoute.Europe)]
         [InlineData(PlatformRoute.Me1, RegionalRoute.Europe)]

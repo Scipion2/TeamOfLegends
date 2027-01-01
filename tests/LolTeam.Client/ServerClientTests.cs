@@ -238,6 +238,24 @@ namespace LolTeam.Client.Tests
         }// A space in a name is escaped.
 
         [Fact]
+        public async Task SoloRankIsReadWithThePuuidAndPlatformInTheQuery()
+        {
+
+            FakeHttpHandler Handler=new FakeHttpHandler(Request=>FakeHttpHandler.GetJson(HttpStatusCode.OK, "{\"tier\":\"gold\",\"division\":2,\"leaguePoints\":55}"));
+            ServerClient Client=GetClient(Handler, new ServerSession());
+
+            SoloRankResponse Rank=await Client.GetSoloRankAsync("abc", PlatformRoute.Euw1, CancelToken);
+
+            Assert.Equal(RankTier.Gold, Rank.Tier);
+            Assert.Equal(2, Rank.Division);
+            Assert.Equal(55, Rank.LeaguePoints);
+            Assert.Equal("/api/riot/ranks/solo", Handler.Requests[0].Uri.AbsolutePath);
+            Assert.Contains("puuid=abc", Handler.Requests[0].Uri.Query, StringComparison.Ordinal);
+            Assert.Contains("platform=Euw1", Handler.Requests[0].Uri.Query, StringComparison.Ordinal);
+
+        }// Tiers travel as text, whatever their case.
+
+        [Fact]
         public async Task SlotIsSetWithPutAndClearedWithDelete()
         {
 

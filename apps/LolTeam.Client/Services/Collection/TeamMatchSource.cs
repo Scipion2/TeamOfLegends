@@ -29,17 +29,19 @@ namespace LolTeam.Client.Services.Collection
         private readonly IMatchRepository Repository;
         private readonly QueueCatalog Queues;
         private readonly TeamLineBuilder LineBuilder;
+        private readonly OpponentCollector Opponents;
         private readonly CollectionRequest Request;
         private readonly int BatchSize;
         private readonly List<string> Skipped=new List<string>();
 
-        public TeamMatchSource(IServerClient Server, IMatchRepository Repository, QueueCatalog Queues, TeamLineBuilder LineBuilder, CollectionRequest Request, int BatchSize=10)
+        public TeamMatchSource(IServerClient Server, IMatchRepository Repository, QueueCatalog Queues, TeamLineBuilder LineBuilder, OpponentCollector Opponents, CollectionRequest Request, int BatchSize=10)
         {
 
             this.Server=Server;
             this.Repository=Repository;
             this.Queues=Queues;
             this.LineBuilder=LineBuilder;
+            this.Opponents=Opponents;
             this.Request=Request;
             this.BatchSize=BatchSize;
 
@@ -92,8 +94,11 @@ namespace LolTeam.Client.Services.Collection
 
                 IReadOnlyList<PlayerGameLine> Lines=LineBuilder.GetLines(Match);
 
+                StoredMatch Stored=GetStoredMatch(Identifiers[Index], Match, Json);
+                IReadOnlyList<StoredOpponent> GameOpponents=await GetOpponentsAsync(Match, Stored.GameStart, CancelToken);
+
                 // A game without line is stored too (with its raw JSON): it is then known and never downloaded again.
-                Batch.Add(new CollectedMatch(GetStoredMatch(Identifiers[Index], Match, Json), Lines));
+                Batch.Add(new CollectedMatch(Stored, Lines, GameOpponents));
 
                 if(Batch.Count>=BatchSize)
                 {
@@ -110,6 +115,19 @@ namespace LolTeam.Client.Services.Collection
                 yield return new DataBatch<CollectedMatch>(Batch, null);
 
         }// Yields the new games by batches.
+
+        private async Task<IReadOnlyList<StoredOpponent>> GetOpponentsAsync(MatchDto Match, DateTimeOffset GameStart, CancellationToken CancelToken)
+        {
+
+            TeamParticipation? Participation=LineBuilder.GetTeamParticipation(Match);
+
+            if(Participation is null)
+                return new List<StoredOpponent>();
+
+            // The end of the window is the start of the run: it is "now" for the age of the game.
+            return await Opponents.GetOpponentsAsync(Match, Participation.Side, GameStart, Request.WindowEnd, CancelToken);
+
+        }// Opponents of a team game; none for solo queue games.
 
         private StoredMatch GetStoredMatch(string MatchId, MatchDto Match, string Json)
         {

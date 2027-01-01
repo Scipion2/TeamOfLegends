@@ -15,6 +15,7 @@ The server is proprietary and lives outside this repository (see 0002). The clie
 | Riot account | `GET riot/account/by-riot-id?gameName&tagLine&platform` | |
 | Game identifiers | `GET riot/matches/ids?puuid&platform&startTime&endTime&start&count[&queue]` | Times in seconds; answer is a JSON array of strings. |
 | One game | `GET riot/matches/{matchId}` | Raw Riot JSON. |
+| Solo queue rank | `GET riot/ranks/solo?puuid&platform` | `{ tier, division, leaguePoints }` (see record 0007). |
 | Team | `GET teams` | Array of the user's teams; the client takes the first. |
 | Create team | `POST teams` | `CreateTeamRequest`. |
 | Place a member | `PUT teams/{id}/slots` | `SetSlotRequest`. |
