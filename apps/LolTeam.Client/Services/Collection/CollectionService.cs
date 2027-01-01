@@ -148,6 +148,7 @@ namespace LolTeam.Client.Services.Collection
                 DateTimeOffset RunStart=Time.GetUtcNow();
 
                 await SetLinesRebuiltAsync(Repository, LineBuilder, CancelToken);
+                await new MemberRankService(Server, new SqliteMemberRankRepository(Database), Time).SetMissingRanksReadAsync(Team, Current.Region, CancelToken);
 
                 DateTimeOffset Backlog=CollectionPolicy.GetBacklogStart(Dto.CreatedAt);
                 string? LastText=await Checkpoints.GetResumeTokenAsync(LastSuccessName, CancelToken);
@@ -159,7 +160,7 @@ namespace LolTeam.Client.Services.Collection
 
                 HashSet<QueueKind> Kinds=new HashSet<QueueKind>(Current.CollectedQueueKinds);
                 CollectionRequest Request=new CollectionRequest(Team, Kinds, Current.Region, Start, RunStart, CurrentLinesVersion);
-                TeamMatchSource Source=new TeamMatchSource(Server, Repository, Queues, LineBuilder, Request);
+                TeamMatchSource Source=new TeamMatchSource(Server, Repository, Queues, LineBuilder, new OpponentCollector(Server, Current.Region), Request);
 
                 Pipeline<CollectedMatch> Pipeline=new Pipeline<CollectedMatch>(
                     Source,

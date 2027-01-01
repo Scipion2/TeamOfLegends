@@ -27,6 +27,14 @@ namespace LolTeam.Client.Tests.Support
 
         public List<string> Calls { get; }=new List<string>();
 
+        // Ranks per puuid; a player who is not listed is unranked.
+        public Dictionary<string, SoloRankResponse> Ranks { get; }=new Dictionary<string, SoloRankResponse>();
+
+        // Failures per puuid for the rank request.
+        public Dictionary<string, Exception> RankFailures { get; }=new Dictionary<string, Exception>();
+
+        public List<string> RankCalls { get; }=new List<string>();
+
         public TeamDto? Team { get; set; }
 
         public bool SignedIn { get; set; }
@@ -100,6 +108,18 @@ namespace LolTeam.Client.Tests.Support
             throw new ApiConnector.Errors.ApiException("not found", System.Net.HttpStatusCode.NotFound, "{\"code\":\"notFound\",\"message\":\"Riot ID not found\"}", null, false);
 
         }// Known accounts only.
+
+        public Task<SoloRankResponse> GetSoloRankAsync(string Puuid, PlatformRoute Platform, CancellationToken CancelToken)
+        {
+
+            RankCalls.Add(Puuid);
+
+            if(RankFailures.TryGetValue(Puuid, out Exception? Failure))
+                throw Failure;
+
+            return Task.FromResult(Ranks.TryGetValue(Puuid, out SoloRankResponse? Found) ? Found : new SoloRankResponse(RankTier.Unranked, 0, 0));
+
+        }// The configured rank, or unranked.
 
         public Task<IReadOnlyList<string>> GetMatchIdsAsync(MatchIdsQuery Query, CancellationToken CancelToken)
         {

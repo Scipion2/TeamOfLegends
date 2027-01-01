@@ -12,7 +12,7 @@ namespace LolTeam.Client.LocalData
     public sealed class SqliteDatabase
     {
 
-        private static readonly List<IMigration> Migrations=new List<IMigration> { new Migration001() };
+        private static readonly List<IMigration> Migrations=new List<IMigration> { new Migration001(), new Migration002() };
 
         private readonly string ConnectionString;
 

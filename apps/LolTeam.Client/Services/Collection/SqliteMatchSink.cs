@@ -25,7 +25,7 @@ namespace LolTeam.Client.Services.Collection
         {
 
             for(int Index=0; Index<Items.Count; Index++)
-                await Repository.SetMatchStoredAsync(Items[Index].Match, Items[Index].Lines, CancelToken);
+                await Repository.SetMatchStoredAsync(Items[Index].Match, Items[Index].Lines, Items[Index].Opponents, CancelToken);
 
         }// Stores the games one after the other (each one in its own transaction).
 

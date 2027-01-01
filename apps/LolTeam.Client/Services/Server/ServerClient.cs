@@ -145,6 +145,21 @@ namespace LolTeam.Client.Services.Server
 
         }// GET riot/account/by-riot-id?gameName=&tagLine=&platform=.
 
+        public async Task<SoloRankResponse> GetSoloRankAsync(string Puuid, PlatformRoute Platform, CancellationToken CancelToken)
+        {
+
+            ApiRequest Request=new ApiRequest
+            {
+
+                Path=GetPath(ApiRoutes.RiotSoloRank),
+                Query=new Dictionary<string, string> { ["puuid"]=Puuid, ["platform"]=Platform.ToString() },
+
+            };
+
+            return await GetSentAsync<SoloRankResponse>(Request, true, CancelToken);
+
+        }// GET riot/ranks/solo?puuid=&platform=.
+
         public async Task<IReadOnlyList<string>> GetMatchIdsAsync(MatchIdsQuery Query, CancellationToken CancelToken)
         {
 

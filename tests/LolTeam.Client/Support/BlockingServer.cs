@@ -77,6 +77,13 @@ namespace LolTeam.Client.Tests.Support
 
         }// Passed on.
 
+        public Task<SoloRankResponse> GetSoloRankAsync(string Puuid, PlatformRoute Platform, CancellationToken CancelToken)
+        {
+
+            return Inner.GetSoloRankAsync(Puuid, Platform, CancelToken);
+
+        }// Passed on.
+
         public Task<IReadOnlyList<string>> GetMatchIdsAsync(MatchIdsQuery Query, CancellationToken CancelToken)
         {
 

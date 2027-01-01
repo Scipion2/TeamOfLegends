@@ -60,6 +60,16 @@ namespace LolTeam.Client.Services.Collection
 
         }// Lines of the game; empty when the game does not concern the team.
 
+        public TeamParticipation? GetTeamParticipation(MatchDto Match)
+        {
+
+            if(Queues.GetKind(Match.Info.QueueId)==QueueKind.SoloQueue)
+                return null;
+
+            return Eligibility.GetParticipation(Match, Team);
+
+        }// How the team took part in a team game (Flex, 5v5, Clash); null for solo queue or when the game does not concern the team.
+
         private List<TeamParticipation> GetSoloParticipations(MatchDto Match)
         {
 

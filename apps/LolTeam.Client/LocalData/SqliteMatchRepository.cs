@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
+using LolTeam.Contracts.Enums;
 using LolTeam.Stats.Model;
 using Microsoft.Data.Sqlite;
 
@@ -46,6 +47,13 @@ namespace LolTeam.Client.LocalData
         public async Task SetMatchStoredAsync(StoredMatch Match, IReadOnlyList<PlayerGameLine> Lines, CancellationToken CancelToken)
         {
 
+            await SetMatchStoredAsync(Match, Lines, new List<StoredOpponent>(), CancelToken);
+
+        }// A game without opponents.
+
+        public async Task SetMatchStoredAsync(StoredMatch Match, IReadOnlyList<PlayerGameLine> Lines, IReadOnlyList<StoredOpponent> Opponents, CancellationToken CancelToken)
+        {
+
             await using SqliteConnection Connection=Database.GetConnection();
             await using SqliteTransaction Transaction=(SqliteTransaction)await Connection.BeginTransactionAsync(CancelToken);
 
@@ -66,9 +74,67 @@ namespace LolTeam.Client.LocalData
                 ("$raw", Match.RawJson));
 
             await SetLinesInsertedAsync(Connection, Transaction, Match.MatchId, Lines, CancelToken);
+            await SetOpponentsInsertedAsync(Connection, Transaction, Match.MatchId, Opponents, CancelToken);
             await Transaction.CommitAsync(CancelToken);
 
-        }// One transaction: the game and its lines are stored together or not at all.
+        }// One transaction: the game, its lines and its opponents are stored together or not at all.
+
+        public async Task<IReadOnlyList<StoredOpponent>> GetOpponentsAsync(string MatchId, CancellationToken CancelToken)
+        {
+
+            await using SqliteConnection Connection=Database.GetConnection();
+            await using SqliteCommand Command=Connection.CreateCommand();
+
+            Command.CommandText="SELECT slot, position, champion_name, rank_tier, rank_division, rank_league_points, rank_read_at FROM match_opponents WHERE match_id = $id ORDER BY slot";
+            Command.Parameters.AddWithValue("$id", MatchId);
+
+            List<StoredOpponent> Opponents=new List<StoredOpponent>();
+
+            await using SqliteDataReader Reader=await Command.ExecuteReaderAsync(CancelToken);
+
+            for(;await Reader.ReadAsync(CancelToken);)
+            {
+
+                StoredRank? Rank=null;
+
+                // A rank that was not read has no tier.
+                if(!Reader.IsDBNull(3))
+                    Rank=new StoredRank(Enum.Parse<RankTier>(Reader.GetString(3)), Reader.GetInt32(4), Reader.GetInt32(5), DateTimeOffset.FromUnixTimeMilliseconds(Reader.GetInt64(6)));
+
+                Opponents.Add(new StoredOpponent(Reader.GetInt32(0), Enum.Parse<GamePosition>(Reader.GetString(1)), Reader.GetString(2), Rank));
+
+            }
+
+            return Opponents;
+
+        }// Reads the opponents of a game.
+
+        private static async Task SetOpponentsInsertedAsync(SqliteConnection Connection, SqliteTransaction Transaction, string MatchId, IReadOnlyList<StoredOpponent> Opponents, CancellationToken CancelToken)
+        {
+
+            for(int Index=0; Index<Opponents.Count; Index++)
+            {
+
+                StoredOpponent Opponent=Opponents[Index];
+                StoredRank? Rank=Opponent.Rank;
+
+                await SetExecutedAsync(
+                    Connection,
+                    Transaction,
+                    "INSERT INTO match_opponents (match_id, slot, position, champion_name, rank_tier, rank_division, rank_league_points, rank_read_at) VALUES ($id, $slot, $position, $champion, $tier, $division, $points, $read)",
+                    CancelToken,
+                    ("$id", MatchId),
+                    ("$slot", Opponent.Slot),
+                    ("$position", Opponent.Position.ToString()),
+                    ("$champion", Opponent.ChampionName),
+                    ("$tier", Rank is null ? DBNull.Value : (object)Rank.Tier.ToString()),
+                    ("$division", Rank is null ? DBNull.Value : (object)Rank.Division),
+                    ("$points", Rank is null ? DBNull.Value : (object)Rank.LeaguePoints),
+                    ("$read", Rank is null ? DBNull.Value : (object)Rank.ReadAt.ToUnixTimeMilliseconds()));
+
+            }
+
+        }// Inserts the opponents of a game.
 
         public async Task<IReadOnlyList<PlayerGameLine>> GetLinesAsync(DateTimeOffset? FirstDate, DateTimeOffset? LastDate, CancellationToken CancelToken)
         {

@@ -27,6 +27,8 @@ namespace LolTeam.Client.Services.Server
 
         Task<string> GetMatchJsonAsync(string MatchId, CancellationToken CancelToken);// Raw JSON of a game, exactly as Riot sent it.
 
+        Task<SoloRankResponse> GetSoloRankAsync(string Puuid, PlatformRoute Platform, CancellationToken CancelToken);// Solo queue rank of a player, as it is now (Unranked when the player has none).
+
         Task<TeamDto?> GetTeamAsync(CancellationToken CancelToken);// The team of the signed-in user, or null when there is none.
 
         Task<TeamDto> SetTeamCreatedAsync(string Name, CancellationToken CancelToken);// Creates a team; the user becomes its captain.
