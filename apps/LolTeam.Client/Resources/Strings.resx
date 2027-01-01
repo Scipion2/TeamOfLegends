@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu.Title" xml:space="preserve"><value>Menu</value></data>
+  <data name="Menu.Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Menu.Database" xml:space="preserve"><value>Consultation de la base</value></data>
+  <data name="Menu.GlobalStats" xml:space="preserve"><value>Statistiques globales</value></data>
+  <data name="Menu.DetailedStats" xml:space="preserve"><value>Statistiques fines</value></data>
+  <data name="Menu.Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Header.Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Header.Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Header.UpdateAvailable" xml:space="preserve"><value>Nouvelle version disponible</value></data>
+  <data name="Placeholder.ComingSoon" xml:space="preserve"><value>Bientôt disponible</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Langue de l'interface</value></data>
+  <data name="Settings.Region" xml:space="preserve"><value>Région des comptes Riot</value></data>
+  <data name="Settings.DatabasePath" xml:space="preserve"><value>Emplacement de la base de données</value></data>
+  <data name="Settings.Queues" xml:space="preserve"><value>Files de jeu à collecter</value></data>
+  <data name="Settings.Queue.SoloQueue" xml:space="preserve"><value>Classée solo/duo</value></data>
+  <data name="Settings.Queue.Flex" xml:space="preserve"><value>Classée flexible</value></data>
+  <data name="Settings.Queue.Clash" xml:space="preserve"><value>Clash</value></data>
+  <data name="Settings.Queue.Tournament" xml:space="preserve"><value>Tournoi (5 contre 5)</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Paramètres enregistrés.</value></data>
+  <data name="Settings.SaveFailed" xml:space="preserve"><value>Échec de l'enregistrement : {0}</value></data>
+  <data name="Settings.PathRequired" xml:space="preserve"><value>L'emplacement de la base ne peut pas être vide.</value></data>
+  <data name="Menu.TeamSettings" xml:space="preserve"><value>Équipe</value></data>
+  <data name="Header.Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Collection.Running" xml:space="preserve"><value>Collecte en cours… {0} nouvelles parties</value></data>
+  <data name="Collection.Completed" xml:space="preserve"><value>Collecte terminée : {0} nouvelles parties</value></data>
+  <data name="Collection.Failed" xml:space="preserve"><value>Échec de la collecte : {0}</value></data>
+  <data name="Collection.Cancelled" xml:space="preserve"><value>Collecte annulée</value></data>
+  <data name="Collection.NotSignedIn" xml:space="preserve"><value>Connexion au serveur requise</value></data>
+  <data name="Collection.NoTeam" xml:space="preserve"><value>Aucune équipe : créez-la dans l'écran Équipe</value></data>
+  <data name="Team.Title" xml:space="preserve"><value>Équipe</value></data>
+  <data name="Team.ServerAddress" xml:space="preserve"><value>Adresse du serveur</value></data>
+  <data name="Team.Login" xml:space="preserve"><value>Identifiant</value></data>
+  <data name="Team.Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Team.SignIn" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Team.Register" xml:space="preserve"><value>Créer un compte</value></data>
+  <data name="Team.SignOut" xml:space="preserve"><value>Se déconnecter</value></data>
+  <data name="Team.SignedIn" xml:space="preserve"><value>Connecté.</value></data>
+  <data name="Team.Error" xml:space="preserve"><value>Erreur du serveur : {0}</value></data>
+  <data name="Team.NetworkError" xml:space="preserve"><value>Serveur injoignable : {0}</value></data>
+  <data name="Team.AddressRequired" xml:space="preserve"><value>Indiquez l'adresse du serveur.</value></data>
+  <data name="Team.AddressInvalid" xml:space="preserve"><value>Adresse du serveur invalide : elle doit commencer par http:// ou https://.</value></data>
+  <data name="Team.CredentialsRequired" xml:space="preserve"><value>Identifiant et mot de passe requis.</value></data>
+  <data name="Team.NoTeam" xml:space="preserve"><value>Vous n'avez pas encore d'équipe.</value></data>
+  <data name="Team.TeamName" xml:space="preserve"><value>Nom de l'équipe</value></data>
+  <data name="Team.CreateTeam" xml:space="preserve"><value>Créer l'équipe</value></data>
+  <data name="Team.TeamLoaded" xml:space="preserve"><value>Équipe : {0}</value></data>
+  <data name="Team.Slot.Player" xml:space="preserve"><value>Joueur {0}</value></data>
+  <data name="Team.Slot.Substitute" xml:space="preserve"><value>Remplaçant {0}</value></data>
+  <data name="Team.Slot.Coach" xml:space="preserve"><value>Coach</value></data>
+  <data name="Team.Slot.CoCoach" xml:space="preserve"><value>Co-coach {0}</value></data>
+  <data name="Team.RiotId" xml:space="preserve"><value>Riot ID (Nom#TAG)</value></data>
+  <data name="Team.SetSlot" xml:space="preserve"><value>Valider</value></data>
+  <data name="Team.ClearSlot" xml:space="preserve"><value>Vider</value></data>
+  <data name="Team.RiotIdInvalid" xml:space="preserve"><value>Riot ID invalide : écrivez Nom#TAG.</value></data>
+  <data name="Team.SlotSaved" xml:space="preserve"><value>Enregistré.</value></data>
+  <data name="Team.SlotCleared" xml:space="preserve"><value>Place vidée.</value></data>
+  <data name="Team.SlotEmpty" xml:space="preserve"><value>(vide)</value></data>
+</root>

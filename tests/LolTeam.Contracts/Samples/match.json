@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "dataVersion": "2",
+    "matchId": "EUW1_7000000001",
+    "participants": [ "puuid-a", "puuid-b" ]
+  },
+  "info": {
+    "endOfGameResult": "GameComplete",
+    "gameCreation": 1798800000000,
+    "gameDuration": 1834,
+    "gameEndTimestamp": 1798801900000,
+    "gameMode": "CLASSIC",
+    "gameType": "MATCHED_GAME",
+    "gameVersion": "16.1.700.1234",
+    "mapId": 11,
+    "platformId": "EUW1",
+    "queueId": 420,
+    "participants": [
+      {
+        "puuid": "puuid-a",
+        "riotIdGameName": "Jean Michel",
+        "riotIdTagline": "EUW",
+        "championId": 103,
+        "championName": "Ahri",
+        "teamId": 100,
+        "teamPosition": "MIDDLE",
+        "win": true,
+        "gameEndedInEarlySurrender": false,
+        "kills": 8,
+        "deaths": 2,
+        "assists": 11,
+        "champLevel": 17,
+        "goldEarned": 14250,
+        "totalMinionsKilled": 190,
+        "neutralMinionsKilled": 12,
+        "totalDamageDealtToChampions": 27500,
+        "totalDamageTaken": 15100,
+        "damageDealtToObjectives": 5200,
+        "damageDealtToTurrets": 3100,
+        "visionScore": 22,
+        "wardsPlaced": 9,
+        "wardsKilled": 3,
+        "visionWardsBoughtInGame": 2,
+        "timeCCingOthers": 14,
+        "summoner1Id": 4,
+        "summoner2Id": 14,
+        "item0": 6655, "item1": 3020, "item2": 3157, "item3": 0, "item4": 0, "item5": 0, "item6": 3340,
+        "firstBloodKill": true,
+        "timePlayed": 1834,
+        "challenges": { "soloKills": 3, "unknownFutureField": [1, 2, 3] },
+        "perks": { "statPerks": { "defense": 5003 } }
+      },
+      {
+        "puuid": "puuid-b",
+        "championId": 64,
+        "championName": "LeeSin",
+        "teamId": 200,
+        "teamPosition": "JUNGLE",
+        "win": false,
+        "kills": 3,
+        "deaths": 7,
+        "assists": 4
+      }
+    ],
+    "teams": [
+      { "teamId": 100, "win": true, "bans": [ { "championId": 157, "pickTurn": 1 }, { "championId": 238, "pickTurn": 2 } ], "objectives": { "baron": { "first": true, "kills": 1 } } },
+      { "teamId": 200, "win": false, "bans": [] }
+    ]
+  }
+}

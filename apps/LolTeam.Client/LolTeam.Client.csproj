@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>LolTeam.Client</RootNamespace>
+    <AssemblyName>TeamOfLegends</AssemblyName>
+    <Description>Desktop client of Team of Legends.</Description>
+
+    <!-- Version shown in the header and compared with the latest GitHub release (without it the SDK would say 1.0.0). -->
+    <Version>0.1.0</Version>
+
+    <!-- The neutral language of the resource files is French (the default language of the interface). -->
+    <NeutralLanguage>fr</NeutralLanguage>
+    <ApplicationIcon>Assets\Icon.ico</ApplicationIcon>
+
+    <!-- Bindings are checked at build time. -->
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+
+    <!-- CA1822: same choice as LolTeam.Core (stateless classes keep an instance API). CA1725: our PascalCase rule for parameters wins over the lower case names of framework interfaces such as ICommand. -->
+    <NoWarn>$(NoWarn);CA1822;CA1725</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\libs\ApiDataBridge\ApiDataBridge.csproj" />
+    <ProjectReference Include="..\..\libs\ApiConnector\ApiConnector.csproj" />
+    <ProjectReference Include="..\LolTeam.Contracts\LolTeam.Contracts.csproj" />
+    <ProjectReference Include="..\LolTeam.Core\LolTeam.Core.csproj" />
+    <ProjectReference Include="..\LolTeam.Stats\LolTeam.Stats.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+</Project>

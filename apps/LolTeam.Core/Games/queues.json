@@ -1,0 +1,16 @@
+{
+  "notes": "Maps a Riot queueId to a kind. Edit this file when Riot adds or changes a queue. The Ranked 5s (tournament draft) queueId is not known yet: add it with kind Tournament.",
+  "queues": [
+    { "queueId": 400, "kind": "Other", "description": "5v5 Draft Pick" },
+    { "queueId": 420, "kind": "SoloQueue", "description": "5v5 Ranked Solo" },
+    { "queueId": 430, "kind": "Other", "description": "5v5 Blind Pick" },
+    { "queueId": 440, "kind": "Flex", "description": "5v5 Ranked Flex" },
+    { "queueId": 450, "kind": "Other", "description": "ARAM" },
+    { "queueId": 480, "kind": "Other", "description": "Swiftplay" },
+    { "queueId": 490, "kind": "Other", "description": "Normal (Quickplay)" },
+    { "queueId": 700, "kind": "Clash", "description": "Summoner's Rift Clash" },
+    { "queueId": 720, "kind": "Clash", "description": "ARAM Clash" },
+    { "queueId": 1700, "kind": "Other", "description": "Arena" },
+    { "queueId": 2400, "kind": "Other", "description": "ARAM: Mayhem" }
+  ]
+}

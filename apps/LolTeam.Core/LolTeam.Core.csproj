@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>LolTeam.Core</RootNamespace>
+    <Description>Pure business rules of a team: slots, activity, captain, vacation, vote, eligible games.</Description>
+
+    <!-- The rule classes keep an instance API even when a method does not read the options yet, so that callers never change style. -->
+    <NoWarn>$(NoWarn);CA1822</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LolTeam.Contracts\LolTeam.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Games\queues.json" LogicalName="LolTeam.Core.Games.queues.json" />
+  </ItemGroup>
+
+</Project>

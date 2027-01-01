@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LolTeam.Client.ViewModels"
+        xmlns:views="using:LolTeam.Client.Views"
+        x:Class="LolTeam.Client.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Team of Legends"
+        Icon="avares://TeamOfLegends/Assets/Icon.ico"
+        Width="1100" Height="720" MinWidth="700" MinHeight="480">
+
+  <Grid RowDefinitions="Auto,*">
+
+    <views:HeaderView Grid.Row="0" DataContext="{Binding Header}" />
+
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+
+      <views:MenuView Grid.Column="0" DataContext="{Binding Menu}" IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).IsMenuOpen}" />
+
+      <ContentControl Grid.Column="1" Content="{Binding Content}" Margin="24" />
+
+    </Grid>
+
+  </Grid>
+
+</Window>

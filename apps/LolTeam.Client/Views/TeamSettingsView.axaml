@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             x:Class="LolTeam.Client.Views.TeamSettingsView"
+             x:DataType="vm:TeamSettingsViewModel">
+
+  <ScrollViewer>
+
+    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+
+      <TextBlock Text="{Binding Title}" Classes="Title" />
+
+      <!-- Connection to the server. -->
+      <StackPanel IsVisible="{Binding IsSignedOut}" MaxWidth="480" HorizontalAlignment="Left">
+
+        <TextBlock Text="{Binding ServerAddressLabel}" Classes="Label" />
+        <TextBox Text="{Binding ServerAddress}" PlaceholderText="https://" />
+
+        <TextBlock Text="{Binding LoginLabel}" Classes="Label" />
+        <TextBox Text="{Binding Login}" />
+
+        <TextBlock Text="{Binding PasswordLabel}" Classes="Label" />
+        <TextBox Text="{Binding Password}" PasswordChar="●" />
+
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,16,0,0">
+          <Button Content="{Binding SignInLabel}" Command="{Binding SignInCommand}" />
+          <Button Content="{Binding RegisterLabel}" Command="{Binding RegisterCommand}" />
+        </StackPanel>
+
+      </StackPanel>
+
+      <!-- Signed in: sign-out, then the team. -->
+      <StackPanel IsVisible="{Binding IsSignedIn}">
+
+        <Button Content="{Binding SignOutLabel}" Command="{Binding SignOutCommand}" HorizontalAlignment="Left" />
+
+        <StackPanel IsVisible="{Binding HasNoTeam}" MaxWidth="480" HorizontalAlignment="Left">
+          <TextBlock Text="{Binding NoTeamText}" Classes="Hint" Margin="0,16,0,0" />
+          <TextBlock Text="{Binding TeamNameLabel}" Classes="Label" />
+          <TextBox Text="{Binding NewTeamName}" />
+          <Button Content="{Binding CreateTeamLabel}" Command="{Binding CreateTeamCommand}" Margin="0,12,0,0" HorizontalAlignment="Left" />
+        </StackPanel>
+
+        <StackPanel IsVisible="{Binding HasTeam}">
+
+          <TextBlock Text="{Binding TeamTitle}" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,8" />
+
+          <ItemsControl ItemsSource="{Binding Slots}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:TeamSlotViewModel">
+                <Grid ColumnDefinitions="140,170,*,Auto,Auto" Margin="0,0,0,8">
+                  <TextBlock Grid.Column="0" Text="{Binding Label}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{Binding Holder}" VerticalAlignment="Center" Classes="Hint" />
+                  <TextBox Grid.Column="2" Text="{Binding RiotId}" Margin="0,0,8,0" />
+                  <Button Grid.Column="3" Content="{Binding SetLabel}" Command="{Binding SetCommand}" Margin="0,0,8,0" />
+                  <Button Grid.Column="4" Content="{Binding ClearLabel}" Command="{Binding ClearCommand}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+        </StackPanel>
+
+      </StackPanel>
+
+      <TextBlock Text="{Binding Status}" Classes="Hint" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+    </StackPanel>
+
+  </ScrollViewer>
+
+</UserControl>
