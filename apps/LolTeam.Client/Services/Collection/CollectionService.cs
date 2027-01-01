@@ -29,7 +29,7 @@ namespace LolTeam.Client.Services.Collection
     {
 
         // Version of the format of the statistic lines. Increase it when GameLineBuilder changes: stored games are then rebuilt from their raw JSON.
-        public const int CurrentLinesVersion=1;
+        public const int CurrentLinesVersion=2;
 
         private const string LastSuccessName="collection.lastSuccess";
 
@@ -168,7 +168,7 @@ namespace LolTeam.Client.Services.Collection
                     new PipelineOptions { Name="collection", RetryFilter=GetIsRetryable },
                     DelayFunction);
 
-                Progress<PipelineProgress> Reporter=new Progress<PipelineProgress>(Report=>SetStatus(CollectionState.Running, Report.ItemsWritten, null));
+                DirectProgress<PipelineProgress> Reporter=new DirectProgress<PipelineProgress>(Report=>SetStatus(CollectionState.Running, Report.ItemsWritten, null));
                 PipelineResult Result=await Pipeline.RunAsync(Reporter, CancelToken);
 
                 if(Result.Status==PipelineStatus.Cancelled)

@@ -43,12 +43,12 @@ namespace LolTeam.Stats.Aggregation
 
         }// One total per player.
 
-        public IReadOnlyDictionary<int, AggregateStats> GetAggregatesByChampion(IEnumerable<PlayerGameLine> Lines, StatsFilter Filter)
+        public IReadOnlyDictionary<string, AggregateStats> GetAggregatesByChampion(IEnumerable<PlayerGameLine> Lines, StatsFilter Filter)
         {
 
-            return GetGrouped(Lines, Filter, Line=>Line.ChampionId);
+            return GetGrouped(Lines, Filter, Line=>Line.ChampionName);
 
-        }// One total per champion.
+        }// One total per champion (by the champion name stored in the lines).
 
         public IReadOnlyDictionary<GamePosition, AggregateStats> GetAggregatesByPosition(IEnumerable<PlayerGameLine> Lines, StatsFilter Filter)
         {
@@ -115,7 +115,7 @@ namespace LolTeam.Stats.Aggregation
             if(Filter.Positions is not null && !Filter.Positions.Contains(Line.Position))
                 return false;
 
-            if(Filter.ChampionIds is not null && !Filter.ChampionIds.Contains(Line.ChampionId))
+            if(Filter.ChampionNames is not null && !Filter.ChampionNames.Contains(Line.ChampionName))
                 return false;
 
             if(Filter.SubstituteDisplay==SubstituteDisplay.StartersOnly && Line.IsSubstitute)

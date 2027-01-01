@@ -17,6 +17,9 @@ namespace LolTeam.Stats.Model
         public string Puuid { get; init; }=string.Empty;
         public GamePosition Position { get; init; }
         public int ChampionId { get; init; }
+
+        // Internal name given by Riot in the game (for example MonkeyKing for Wukong); empty in lines built before version 2.
+        public string ChampionName { get; init; }=string.Empty;
         public bool Win { get; init; }
         public TeamSide Side { get; init; }
 

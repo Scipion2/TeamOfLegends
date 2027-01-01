@@ -187,6 +187,24 @@ namespace LolTeam.Client.Tests
         }// Read from the team of the server.
 
         [Fact]
+        public async Task MemberNamesListEveryMemberOfTheLoadedTeam()
+        {
+
+            Assert.Empty(Screen.GetMemberNames());
+
+            Server.Team=MatchData.GetTeam();
+
+            await SetSignedInAsync();
+
+            IReadOnlyDictionary<string, string> Names=Screen.GetMemberNames();
+
+            Assert.Equal("Player1#EUW", Names["p1"]);
+            Assert.Equal("Sub#EUW", Names["s1"]);
+            Assert.Equal(7, Names.Count);
+
+        }// Used by the statistics screens to show Riot IDs instead of identifiers.
+
+        [Fact]
         public async Task TypingARiotIdAndConfirmingPutsThePlayerInThePlace()
         {
 

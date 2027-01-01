@@ -124,7 +124,7 @@ namespace LolTeam.Client.Tests
                 MainWindow Window=new MainWindow { DataContext=Services.MainWindow };
 
                 Window.Show();
-                Services.MainWindow.Menu.Items[3].OpenCommand.Execute(null);
+                Services.MainWindow.Menu.Items[4].OpenCommand.Execute(null);
                 Services.Localizer.SetLanguage("en");
                 Dispatcher.UIThread.RunJobs();
 
@@ -145,7 +145,7 @@ namespace LolTeam.Client.Tests
 
             });
 
-            Assert.Contains("Global statistics", Texts);
+            Assert.Contains("Detailed statistics", Texts);
             Assert.Contains("Coming soon", Texts);
             Assert.DoesNotContain("Langue de l'interface", Texts);
 

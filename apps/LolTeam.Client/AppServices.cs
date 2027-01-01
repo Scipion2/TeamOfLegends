@@ -11,6 +11,7 @@ using ApiConnector.RateLimit;
 using LolTeam.Client.Services;
 using LolTeam.Client.Services.Collection;
 using LolTeam.Client.Services.Server;
+using LolTeam.Client.Services.Stats;
 using LolTeam.Client.Services.Updates;
 using LolTeam.Client.ViewModels;
 using LolTeam.Core.Games;
@@ -68,7 +69,9 @@ namespace LolTeam.Client
             CollectionScheduler Scheduler=new CollectionScheduler(Collection, TimeProvider.System);
             SettingsViewModel Settings=new SettingsViewModel(SettingsStore, Localizer);
             TeamSettingsViewModel TeamSettings=new TeamSettingsViewModel(Server, SettingsStore, Localizer);
-            MainWindowViewModel MainWindow=new MainWindowViewModel(Navigation, Localizer, Settings, TeamSettings, Collection, Server);
+            StatsFilterViewModel StatsFilter=new StatsFilterViewModel(Localizer);
+            GlobalStatsViewModel GlobalStats=new GlobalStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer);
+            MainWindowViewModel MainWindow=new MainWindowViewModel(Navigation, Localizer, Settings, TeamSettings, GlobalStats, Collection, Server);
 
             // The automatic collection runs only while the user is signed in.
             TeamSettings.SignedInChanged+=(Sender, Arguments)=>

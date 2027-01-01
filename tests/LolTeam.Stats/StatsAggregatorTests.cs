@@ -90,6 +90,19 @@ namespace LolTeam.Stats.Tests
         }// One second outside on each side.
 
         [Fact]
+        public void ChampionFilterKeepsOnlyTheNamedChampions()
+        {
+
+            StatsFilter Filter=new StatsFilter { ChampionNames=new HashSet<string> { "Garen" } };
+
+            AggregateStats Stats=Aggregator.GetAggregate(Lines, Filter);
+
+            Assert.Equal(1, Stats.Games);
+            Assert.Equal(0, Aggregator.GetAggregate(Lines, new StatsFilter { ChampionNames=new HashSet<string> { "garen" } }).Games);
+
+        }// One game on Garen; names are compared exactly, so lower case finds nothing.
+
+        [Fact]
         public void FiltersAreCombined()
         {
 
@@ -99,7 +112,7 @@ namespace LolTeam.Stats.Tests
                 Puuids=new HashSet<string> { "p1" },
                 QueueKinds=new HashSet<QueueKind> { QueueKind.SoloQueue },
                 Positions=new HashSet<GamePosition> { GamePosition.Middle },
-                ChampionIds=new HashSet<int> { 103 },
+                ChampionNames=new HashSet<string> { "Ahri" },
 
             };
 
@@ -153,14 +166,14 @@ namespace LolTeam.Stats.Tests
             StatsFilter Filter=new StatsFilter();
 
             IReadOnlyDictionary<string, AggregateStats> ByPlayer=Aggregator.GetAggregatesByPlayer(Lines, Filter);
-            IReadOnlyDictionary<int, AggregateStats> ByChampion=Aggregator.GetAggregatesByChampion(Lines, Filter);
+            IReadOnlyDictionary<string, AggregateStats> ByChampion=Aggregator.GetAggregatesByChampion(Lines, Filter);
             IReadOnlyDictionary<GamePosition, AggregateStats> ByPosition=Aggregator.GetAggregatesByPosition(Lines, Filter);
             IReadOnlyDictionary<QueueKind, AggregateStats> ByQueue=Aggregator.GetAggregatesByQueue(Lines, Filter);
 
             Assert.Equal(2, ByPlayer["p1"].Games);
             Assert.Equal(1, ByPlayer["p2"].Games);
-            Assert.Equal(2, ByChampion[103].Games);
-            Assert.Equal(1, ByChampion[86].Games);
+            Assert.Equal(2, ByChampion["Ahri"].Games);
+            Assert.Equal(1, ByChampion["Garen"].Games);
             Assert.Equal(2, ByPosition[GamePosition.Middle].Games);
             Assert.Equal(2, ByQueue[QueueKind.SoloQueue].Games);
             Assert.Equal(1, ByQueue[QueueKind.Flex].Games);

@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             x:Class="LolTeam.Client.Views.StatsFilterView"
+             x:DataType="vm:StatsFilterViewModel">
+
+  <Border Classes="Panel">
+
+    <StackPanel>
+
+      <TextBlock Text="{Binding Title}" Classes="Label" Margin="0,0,0,8" />
+
+      <WrapPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding FromLabel}" Classes="Label" />
+          <CalendarDatePicker SelectedDate="{Binding FromDate}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding ToLabel}" Classes="Label" />
+          <CalendarDatePicker SelectedDate="{Binding ToDate}" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding ChampionLabel}" Classes="Label" />
+          <ComboBox ItemsSource="{Binding ChampionChoices}" SelectedIndex="{Binding SelectedChampionIndex}" MinWidth="180" />
+        </StackPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding SubstitutesLabel}" Classes="Label" />
+          <ComboBox ItemsSource="{Binding SubstituteChoices}" SelectedIndex="{Binding SelectedSubstituteIndex}" MinWidth="180" />
+        </StackPanel>
+
+      </WrapPanel>
+
+      <WrapPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding QueuesLabel}" Classes="Label" />
+          <ItemsControl ItemsSource="{Binding Queues}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOptionViewModel">
+                <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Label}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding PositionsLabel}" Classes="Label" />
+          <ItemsControl ItemsSource="{Binding Positions}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOptionViewModel">
+                <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Label}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Margin="0,0,24,8">
+          <TextBlock Text="{Binding PlayersLabel}" Classes="Label" />
+          <ItemsControl ItemsSource="{Binding Players}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOptionViewModel">
+                <CheckBox IsChecked="{Binding IsSelected}" Content="{Binding Label}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+      </WrapPanel>
+
+      <CheckBox IsChecked="{Binding IncludeRemakes}" Content="{Binding IncludeRemakesLabel}" />
+
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <Button Content="{Binding ApplyLabel}" Command="{Binding ApplyCommand}" Margin="0,0,8,0" />
+        <Button Content="{Binding ResetLabel}" Command="{Binding ResetCommand}" />
+      </StackPanel>
+
+      <TextBlock Text="{Binding Status}" Classes="Hint" Margin="0,8,0,0" TextWrapping="Wrap" />
+
+    </StackPanel>
+
+  </Border>
+
+</UserControl>

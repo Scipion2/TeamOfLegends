@@ -14,7 +14,7 @@ namespace LolTeam.Stats.Filters
         public IReadOnlySet<QueueKind>? QueueKinds { get; init; }
         public IReadOnlySet<string>? Puuids { get; init; }
         public IReadOnlySet<GamePosition>? Positions { get; init; }
-        public IReadOnlySet<int>? ChampionIds { get; init; }
+        public IReadOnlySet<string>? ChampionNames { get; init; }
         public SubstituteDisplay SubstituteDisplay { get; init; }=SubstituteDisplay.All;
 
         // Remakes are not real games: excluded unless asked.
