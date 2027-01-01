@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LolTeam.Client.ViewModels"
+             x:Class="LolTeam.Client.Views.PlaceholderView"
+             x:DataType="vm:PlaceholderViewModel">
+
+  <StackPanel>
+
+    <TextBlock Text="{Binding Title}" Classes="Title" />
+
+    <TextBlock Text="{Binding Message}" Classes="Hint" />
+
+  </StackPanel>
+
+</UserControl>

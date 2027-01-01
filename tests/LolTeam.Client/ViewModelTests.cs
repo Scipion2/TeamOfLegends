@@ -1,0 +1,240 @@
+// Tests of the view models of the main window.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using LolTeam.Client.Services;
+using LolTeam.Client.Tests.Support;
+using LolTeam.Client.ViewModels;
+using LolTeam.Contracts.Enums;
+using Xunit;
+
+namespace LolTeam.Client.Tests
+{
+
+    public sealed class ViewModelTests
+    {
+
+        private readonly Localizer Localizer=new Localizer();
+        private readonly NavigationService Navigation=new NavigationService();
+        private readonly FakeSettingsStore Store=new FakeSettingsStore();
+
+        private MainWindowViewModel GetWindow()
+        {
+
+            return new MainWindowViewModel(Navigation, Localizer, new SettingsViewModel(Store, Localizer));
+
+        }// A window wired to the fakes.
+
+        [Fact]
+        public void WindowStartsOnSettingsWithMenuClosed()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Assert.IsType<SettingsViewModel>(Window.Content);
+            Assert.False(Window.IsMenuOpen);
+
+        }// First screen.
+
+        [Fact]
+        public void MenuButtonOpensAndClosesTheMenu()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Window.Header.ToggleMenuCommand.Execute(null);
+            Assert.True(Window.IsMenuOpen);
+
+            Window.Header.ToggleMenuCommand.Execute(null);
+            Assert.False(Window.IsMenuOpen);
+
+        }// A toggle.
+
+        [Fact]
+        public void ChoosingAMenuEntryShowsItsScreenAndClosesTheMenu()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+
+            Window.Header.ToggleMenuCommand.Execute(null);
+            Window.Menu.Items[1].OpenCommand.Execute(null);
+
+            PlaceholderViewModel Placeholder=Assert.IsType<PlaceholderViewModel>(Window.Content);
+
+            Assert.Equal(ScreenId.Database, Placeholder.Screen);
+            Assert.Equal("Consultation de la base", Placeholder.Title);
+            Assert.Equal("Bientôt disponible", Placeholder.Message);
+            Assert.False(Window.IsMenuOpen);
+
+        }// Menu entry 1 is the database screen.
+
+        [Fact]
+        public void SettingsButtonComesBackToSettingsAndKeepsTheSameViewModel()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+            object First=Window.Content;
+
+            Window.Menu.Items[4].OpenCommand.Execute(null);
+            Window.Header.OpenSettingsCommand.Execute(null);
+
+            Assert.Same(First, Window.Content);
+
+        }// Unsaved text in the settings is not lost by a detour.
+
+        [Fact]
+        public void EveryMenuEntryOpensItsOwnScreen()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+            List<ScreenId> Opened=new List<ScreenId>();
+
+            for(int Index=0; Index<Window.Menu.Items.Count; Index++)
+            {
+
+                Window.Menu.Items[Index].OpenCommand.Execute(null);
+                Opened.Add(Navigation.Current);
+
+            }
+
+            Assert.Equal(new List<ScreenId> { ScreenId.Settings, ScreenId.Database, ScreenId.GlobalStats, ScreenId.DetailedStats, ScreenId.Contact }, Opened);
+
+        }// The five entries.
+
+        [Fact]
+        public void LanguageChangeRefreshesMenuAndHeaderTexts()
+        {
+
+            MainWindowViewModel Window=GetWindow();
+            List<string> Changed=new List<string>();
+
+            Window.Menu.Items[0].PropertyChanged+=(Sender, Arguments)=>Changed.Add(Arguments.PropertyName??string.Empty);
+            Window.Header.PropertyChanged+=(Sender, Arguments)=>Changed.Add(Arguments.PropertyName??string.Empty);
+            Localizer.SetLanguage("en");
+
+            Assert.Contains("Title", Changed);
+            Assert.Contains("MenuText", Changed);
+            Assert.Equal("Settings", Window.Menu.Items[0].Title);
+            Assert.Equal("Menu", Window.Header.MenuText);
+
+        }// The screen reads the texts again.
+
+        [Fact]
+        public void HeaderShowsNameVersionAndUpdateDot()
+        {
+
+            HeaderViewModel Header=GetWindow().Header;
+
+            Assert.Equal("Team of Legends", Header.AppName);
+            Assert.StartsWith("v", Header.Version, StringComparison.Ordinal);
+            Assert.False(Header.IsUpdateAvailable);
+
+            Header.IsUpdateAvailable=true;
+
+            Assert.True(Header.IsUpdateAvailable);
+
+        }// The dot is off until an update is found.
+
+        [Fact]
+        public void SettingsScreenStartsFromSavedSettingsAndAppliesTheLanguage()
+        {
+
+            Store.Current=new AppSettings { DatabasePath="x.db", Language="en", Region=PlatformRoute.Na1, CollectedQueueKinds=new List<QueueKind> { QueueKind.Clash } };
+
+            SettingsViewModel Settings=new SettingsViewModel(Store, Localizer);
+
+            Assert.Equal("en", Localizer.Language);
+            Assert.Equal("x.db", Settings.DatabasePath);
+            Assert.Equal(PlatformRoute.Na1, Settings.Region);
+            Assert.Equal(4, Settings.Queues.Count);
+            Assert.False(Settings.Queues[0].IsSelected);
+            Assert.True(Settings.Queues[2].IsSelected);
+            Assert.Equal("Clash", Settings.Queues[2].Label);
+
+        }// Queue 2 of the list is Clash.
+
+        [Fact]
+        public void ChangingTheLanguageAppliesAtOnceWithoutSaving()
+        {
+
+            SettingsViewModel Settings=new SettingsViewModel(Store, Localizer);
+
+            Settings.Language="en";
+
+            Assert.Equal("en", Localizer.Language);
+            Assert.Equal("Save", Settings.SaveLabel);
+            Assert.Equal(0, Store.SaveCount);
+
+        }// Preview first, save later.
+
+        [Fact]
+        public void SavingStoresTheChosenValues()
+        {
+
+            SettingsViewModel Settings=new SettingsViewModel(Store, Localizer);
+
+            Settings.DatabasePath="  E:/lol.db  ";
+            Settings.Region=PlatformRoute.Kr;
+            Settings.Language="en";
+            Settings.Queues[1].IsSelected=false;
+            Settings.Queues[3].IsSelected=true;
+            Settings.SaveCommand.Execute(null);
+
+            Assert.Equal(1, Store.SaveCount);
+            Assert.Equal("E:/lol.db", Store.Current.DatabasePath);
+            Assert.Equal(PlatformRoute.Kr, Store.Current.Region);
+            Assert.Equal("en", Store.Current.Language);
+            Assert.Equal(new List<QueueKind> { QueueKind.SoloQueue, QueueKind.Tournament }, Store.Current.CollectedQueueKinds);
+            Assert.Equal("Settings saved.", Settings.Status);
+
+        }// Path is trimmed, queues are read from the check boxes.
+
+        [Fact]
+        public void EmptyDatabasePathIsRefusedAndNothingIsSaved()
+        {
+
+            SettingsViewModel Settings=new SettingsViewModel(Store, Localizer);
+
+            Settings.DatabasePath="   ";
+            Settings.SaveCommand.Execute(null);
+
+            Assert.Equal(0, Store.SaveCount);
+            Assert.Equal("L'emplacement de la base ne peut pas être vide.", Settings.Status);
+
+        }// The message is in the current language.
+
+        [Fact]
+        public void SaveFailureIsShownToTheUser()
+        {
+
+            SettingsViewModel Settings=new SettingsViewModel(Store, Localizer);
+
+            Store.FailureToThrow=new IOException("disk full");
+            Settings.SaveCommand.Execute(null);
+
+            Assert.Equal("Échec de l'enregistrement : disk full", Settings.Status);
+
+            Store.FailureToThrow=new UnauthorizedAccessException("denied");
+            Settings.SaveCommand.Execute(null);
+
+            Assert.Contains("denied", Settings.Status, StringComparison.Ordinal);
+
+        }// Both kinds of file errors are handled.
+
+        [Fact]
+        public void AppServicesAreAssembledWithoutTouchingTheRealFolders()
+        {
+
+            using TemporaryFolder Folder=new TemporaryFolder();
+
+            AppServices Services=AppServices.Create(Folder.GetFile("settings.json"), Folder.GetFile("data.db"));
+
+            Assert.IsType<SettingsViewModel>(Services.MainWindow.Content);
+            Assert.Equal(Folder.GetFile("data.db"), Assert.IsType<SettingsViewModel>(Services.MainWindow.Content).DatabasePath);
+            Assert.False(File.Exists(Folder.GetFile("settings.json")));
+
+        }// Nothing is written until the user saves.
+
+    }
+
+}
