@@ -263,8 +263,18 @@ What differs from the text above (the code is right):
 - Collection: 06:00 and 23:00 local time while the user is signed in, catch-up at start-up, retry 30 minutes after a failure, never two collections at once. Window: one year before the team creation on the first run, then one day before the last success (stored in the `checkpoints` table, key `collection.lastSuccess`).
 - Solo queue is optional per player: only players who opted in produce solo-queue lines, and a solo-queue game does not require the five team players.
 - A game that gives no team line is still stored with its raw JSON, so it is not downloaded again. A game with unreadable JSON is skipped and reported; the collection then does not count as successful.
-- `CollectionService.CurrentLinesVersion`=1: games stored with an older version are rebuilt from their raw JSON.
+- `CollectionService.CurrentLinesVersion`=1 at that time (now 2, see below): games stored with an older version are rebuilt from their raw JSON.
 - Application version: 0.1.0 (`<Version>` of the client project).
+
+**Screens added after the skeleton (PRs E1, E2a, F, E2b; details in ADR 0006 and 0007)**
+- The Database, Global statistics and Detailed statistics entries are no longer placeholders. **Contact stays an empty placeholder** on purpose: the owner will define one contact approach for all his projects (to be reminded once the first draft works without bugs).
+- **Champion name**: `PlayerGameLine.ChampionName` (internal Riot name, for example `MonkeyKing`) is stored in each line; `StatsFilter.ChampionIds` becomes `ChampionNames`, and `GetAggregatesByChampion` is keyed by name. `CollectionService.CurrentLinesVersion` is now **2** (stored games are rebuilt from their raw JSON). A display-name table will be made later with the owner.
+- **Shared filters** (`StatsFilterViewModel`): period (first and last day included), queues, positions, players, champion, substitutes, remakes. "Everything checked" means "no restriction".
+- **Global statistics**: summary cards (games, win rate with its Wilson interval, KDA, creep score per minute) and a sortable table per player.
+- **Detailed statistics**: statistic chosen from a list; charts drawn by hand with Avalonia (`Charts/`, no charting package): bars per player, line per week, bars per champion (10 most played), pie of games per champion or player (six slices at most, the rest is "Others").
+- **PDF export** (both statistics screens): **SkiaSharp** (MIT, already brought by Avalonia), not PDFsharp (AGPL or commercial since 6.5). Liberation Sans is embedded. Header as real text, results panel captured as an opaque PNG and cut over landscape A4 pages.
+- **Opponents and ranks** (PR F, ADR 0007): database version 2 adds `match_opponents` and `member_ranks`. Only champion, position and solo queue rank of the five opponents are kept, and a rank is read only for games less than one week old at collection time. Open points: the signed-in user's puuid in the team answer (for a "refresh my rank" button), and the conversion of a rank to a number.
+- **Database screen** (PR E2b): read-only list of games built from the stored lines (`StatsGames`, newest first), a click opens the detail (our players and the opponents with their rank) inside the same screen.
 
 **AuthKit**: `GetValidationAsync` replaces the synchronous call, `InvalidLogin` is added to `AuthError` (see the table in section 4).
 
