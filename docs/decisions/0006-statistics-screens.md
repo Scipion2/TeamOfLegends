@@ -16,3 +16,11 @@ Status: proposed (validated in conversation by the owner on 2027-01-01, to be co
 ## Consequences
 
 `StatsFilter.ChampionIds` is replaced by `StatsFilter.ChampionNames`, and `StatsAggregator.GetAggregatesByChampion` is keyed by champion name.
+
+## Database screen (pull request E2b-2)
+
+- Read only. The list is built from the stored statistic lines (no second copy of the data): one row per game that has at least one line passing the shared filters, newest first (`StatsGames`). A game is kept when one of its lines passes, and its detail still shows the whole team, even the players the filter dropped. Remakes are hidden unless the filter counts them.
+- The filters are folded by default on this screen, because the list needs the height.
+- Clicking a row opens the detail in the same screen (button "Back to the list"). The detail shows our players (Riot ID, position, champion, kills / deaths / assists, "substitute" mark) and the opponents (position, champion, solo queue rank and the date it was read). Opponents are never named: only their champion and rank are stored (ADR 0007).
+- A rank is shown as "Gold II - 45 LP"; Master and above have no division; "Unranked" means the player has no solo queue rank; "Unknown rank" means it was never read (old game or failed read).
+- The raw JSON of the games is not read by this screen: everything shown is already in the lines and in the opponents table.

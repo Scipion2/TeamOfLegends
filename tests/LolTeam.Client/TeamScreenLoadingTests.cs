@@ -117,6 +117,39 @@ namespace LolTeam.Client.Tests
         }// Real window: the two lists are there and, with no database, the screen says there is no game.
 
         [Fact]
+        public void DatabaseScreenIsLoadedInARealWindow()
+        {
+
+            using TemporaryFolder Folder=new TemporaryFolder();
+
+            List<string> Texts=WindowLoadingTests.GetOnUiThread(()=>
+            {
+
+                using AppServices Services=AppServices.Create(Folder.GetFile("settings.json"), Folder.GetFile("data.db"));
+                MainWindow Window=new MainWindow { DataContext=Services.MainWindow };
+
+                Window.Show();
+                Services.MainWindow.Menu.Items[2].OpenCommand.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                List<string> Found=new List<string>();
+
+                GetTexts(Window, Found);
+                Window.Close();
+
+                return Found;
+
+            });
+
+            Assert.Contains("Consultation de la base", Texts);
+            Assert.Contains("Date", Texts);
+            Assert.Contains("Champions", Texts);
+            Assert.Contains("Aucune partie pour ces critères.", Texts);
+            Assert.DoesNotContain("Bientôt disponible", Texts);
+
+        }// Real window: the list headers are there and, with no database, the screen says there is no game.
+
+        [Fact]
         public void ChartsAreDrawnWithoutErrorForEachKind()
         {
 

@@ -135,4 +135,44 @@
   <data name="Pdf.Failed" xml:space="preserve"><value>L'export PDF a échoué : {0}</value></data>
   <data name="Pdf.SaveDialogTitle" xml:space="preserve"><value>Enregistrer le PDF</value></data>
   <data name="Pdf.FileType" xml:space="preserve"><value>Document PDF</value></data>
+  <data name="Settings.Queue.Other" xml:space="preserve"><value>Autre</value></data>
+  <data name="Rank.Unknown" xml:space="preserve"><value>Rang inconnu</value></data>
+  <data name="Rank.Unranked" xml:space="preserve"><value>Non classé</value></data>
+  <data name="Rank.Division" xml:space="preserve"><value>{0} {1} - {2} LP</value></data>
+  <data name="Rank.Apex" xml:space="preserve"><value>{0} - {1} LP</value></data>
+  <data name="Rank.Tier.Iron" xml:space="preserve"><value>Fer</value></data>
+  <data name="Rank.Tier.Bronze" xml:space="preserve"><value>Bronze</value></data>
+  <data name="Rank.Tier.Silver" xml:space="preserve"><value>Argent</value></data>
+  <data name="Rank.Tier.Gold" xml:space="preserve"><value>Or</value></data>
+  <data name="Rank.Tier.Platinum" xml:space="preserve"><value>Platine</value></data>
+  <data name="Rank.Tier.Emerald" xml:space="preserve"><value>Émeraude</value></data>
+  <data name="Rank.Tier.Diamond" xml:space="preserve"><value>Diamant</value></data>
+  <data name="Rank.Tier.Master" xml:space="preserve"><value>Maître</value></data>
+  <data name="Rank.Tier.Grandmaster" xml:space="preserve"><value>Grand maître</value></data>
+  <data name="Rank.Tier.Challenger" xml:space="preserve"><value>Challenger</value></data>
+  <data name="Database.Loading" xml:space="preserve"><value>Chargement des parties…</value></data>
+  <data name="Database.Empty" xml:space="preserve"><value>Aucune partie pour ces critères.</value></data>
+  <data name="Database.Error" xml:space="preserve"><value>Lecture de la base impossible : {0}</value></data>
+  <data name="Database.Count" xml:space="preserve"><value>{0} parties</value></data>
+  <data name="Database.ColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="Database.ColQueue" xml:space="preserve"><value>File</value></data>
+  <data name="Database.ColResult" xml:space="preserve"><value>Résultat</value></data>
+  <data name="Database.ColDuration" xml:space="preserve"><value>Durée</value></data>
+  <data name="Database.ColChampions" xml:space="preserve"><value>Champions</value></data>
+  <data name="Database.Win" xml:space="preserve"><value>Victoire</value></data>
+  <data name="Database.Loss" xml:space="preserve"><value>Défaite</value></data>
+  <data name="Database.Remake" xml:space="preserve"><value>Remake</value></data>
+  <data name="Database.Back" xml:space="preserve"><value>Retour à la liste</value></data>
+  <data name="Database.DetailTitle" xml:space="preserve"><value>Partie du {0}</value></data>
+  <data name="Database.Team" xml:space="preserve"><value>Notre équipe</value></data>
+  <data name="Database.Opponents" xml:space="preserve"><value>Adversaires</value></data>
+  <data name="Database.OpponentsNone" xml:space="preserve"><value>Aucun adversaire enregistré pour cette partie (partie ancienne, partie de plus d'une semaine à la collecte, ou file sans adversaires collectés).</value></data>
+  <data name="Database.ColPlayer" xml:space="preserve"><value>Joueur</value></data>
+  <data name="Database.ColPosition" xml:space="preserve"><value>Poste</value></data>
+  <data name="Database.ColChampion" xml:space="preserve"><value>Champion</value></data>
+  <data name="Database.ColKda" xml:space="preserve"><value>T / M / A</value></data>
+  <data name="Database.ColRank" xml:space="preserve"><value>Rang en solo</value></data>
+  <data name="Database.ColRankRead" xml:space="preserve"><value>Rang lu le</value></data>
+  <data name="Database.Substitute" xml:space="preserve"><value>remplaçant</value></data>
+  <data name="Database.DetailError" xml:space="preserve"><value>Lecture du détail impossible : {0}</value></data>
 </root>

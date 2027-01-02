@@ -72,9 +72,10 @@ namespace LolTeam.Client
             TeamSettingsViewModel TeamSettings=new TeamSettingsViewModel(Server, SettingsStore, Localizer);
             StatsFilterViewModel StatsFilter=new StatsFilterViewModel(Localizer);
             StatsPdfExport PdfExport=new StatsPdfExport(new PdfSharpExporter(), Localizer, StatsFilter, TeamSettings.GetTeamName, TimeProvider.System, TimeZoneInfo.Local);
+            DatabaseViewModel Database=new DatabaseViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer);
             GlobalStatsViewModel GlobalStats=new GlobalStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, PdfExport);
             DetailedStatsViewModel DetailedStats=new DetailedStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, null, PdfExport);
-            MainWindowViewModel MainWindow=new MainWindowViewModel(Navigation, Localizer, Settings, TeamSettings, GlobalStats, DetailedStats, Collection, Server);
+            MainWindowViewModel MainWindow=new MainWindowViewModel(Navigation, Localizer, Settings, TeamSettings, Database, GlobalStats, DetailedStats, Collection, Server);
 
             // The automatic collection runs only while the user is signed in.
             TeamSettings.SignedInChanged+=(Sender, Arguments)=>
