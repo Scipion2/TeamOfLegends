@@ -2,8 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using System.Windows.Input;
 using LolTeam.Client.Services;
+using LolTeam.Client.Services.Champions;
 using LolTeam.Contracts.Enums;
 using LolTeam.Stats.Filters;
 
@@ -17,9 +19,10 @@ namespace LolTeam.Client.ViewModels
         private static readonly GamePosition[] FilterPositions={ GamePosition.Top, GamePosition.Jungle, GamePosition.Middle, GamePosition.Bottom, GamePosition.Utility };
 
         private readonly ILocalizer Localizer;
+        private readonly IChampionNames ChampionNameProvider;
         private readonly TimeZoneInfo Zone;
         private List<FilterOptionViewModel> PlayerOptions=new List<FilterOptionViewModel>();
-        private List<string> ChampionList=new List<string>();
+        private List<string> ChampionList=new List<string>();// Internal champion names, in the order of their display names.
         private IReadOnlyList<string> Champions=new List<string>();
         private List<string> Substitutes=new List<string>();
         private DateTime? From;
@@ -30,10 +33,11 @@ namespace LolTeam.Client.ViewModels
         private string StatusText=string.Empty;
         private StatsFilter AppliedFilter=new StatsFilter();
 
-        public StatsFilterViewModel(ILocalizer Localizer, TimeZoneInfo? Zone=null)
+        public StatsFilterViewModel(ILocalizer Localizer, TimeZoneInfo? Zone=null, IChampionNames? ChampionNameProvider=null)
         {
 
             this.Localizer=Localizer;
+            this.ChampionNameProvider=ChampionNameProvider??new ChampionNames(Localizer);
             this.Zone=Zone??TimeZoneInfo.Local;
 
             List<FilterOptionViewModel> QueueOptions=new List<FilterOptionViewModel>();
@@ -413,7 +417,7 @@ namespace LolTeam.Client.ViewModels
                 Lines.Add(Localizer.GetText("Filter.Summary.Players", GetJoined(GetPlayerLabels(AppliedFilter.Puuids))));
 
             if(AppliedFilter.ChampionNames is not null)
-                Lines.Add(Localizer.GetText("Filter.Summary.Champion", GetJoined(new List<string>(AppliedFilter.ChampionNames))));
+                Lines.Add(Localizer.GetText("Filter.Summary.Champion", GetJoined(GetChampionDisplayNames(AppliedFilter.ChampionNames))));
 
             if(AppliedFilter.SubstituteDisplay!=SubstituteDisplay.All)
                 Lines.Add(Localizer.GetText("Filter.Summary.Substitutes", Substitutes[(int)AppliedFilter.SubstituteDisplay]));
@@ -464,26 +468,50 @@ namespace LolTeam.Client.ViewModels
         public void SetChampions(IReadOnlyList<string> Names)
         {
 
-            string Previous=ChampionIndex>0 && ChampionIndex<=ChampionList.Count ? ChampionList[ChampionIndex-1] : string.Empty;
-            List<string> Sorted=new List<string>();
+            string Previous=GetSelectedChampion();
+            List<string> Distinct=new List<string>();
 
             for(int Index=0; Index<Names.Count; Index++)
             {
 
-                if(!string.IsNullOrEmpty(Names[Index]) && !Sorted.Contains(Names[Index]))
-                    Sorted.Add(Names[Index]);
+                if(!string.IsNullOrEmpty(Names[Index]) && !Distinct.Contains(Names[Index]))
+                    Distinct.Add(Names[Index]);
 
             }
 
-            Sorted.Sort(StringComparer.OrdinalIgnoreCase);
-            ChampionList=Sorted;
+            ChampionList=Distinct;
+            SetChampionChoicesBuilt(Previous);
 
-            int NewIndex=Previous.Length==0 ? 0 : Sorted.IndexOf(Previous)+1;
+        }// Replaces the champion list (internal names); the chosen champion stays chosen when it is still there.
 
-            ChampionIndex=NewIndex;
-            SetChampionChoicesBuilt();
+        private string GetSelectedChampion()
+        {
 
-        }// Replaces the champion list; the chosen champion stays chosen when it is still there.
+            return ChampionIndex>0 && ChampionIndex<=ChampionList.Count ? ChampionList[ChampionIndex-1] : string.Empty;
+
+        }// Internal name of the chosen champion, or an empty text when "all champions" is chosen.
+
+        private List<string> GetChampionDisplayNames(IEnumerable<string> InternalNames)
+        {
+
+            List<string> Internal=new List<string>(InternalNames);
+            List<string> Result=new List<string>();
+
+            for(int Index=0; Index<Internal.Count; Index++)
+                Result.Add(ChampionNameProvider.GetDisplayName(Internal[Index]));
+
+            Result.Sort(StringComparer.OrdinalIgnoreCase);
+
+            return Result;
+
+        }// Display names of some champions, in alphabetical order.
+
+        private string GetSortKey(string InternalName)
+        {
+
+            return ChampionNameProvider.GetDisplayName(InternalName).Normalize(NormalizationForm.FormD);
+
+        }// Display name with its accents split from the letters, so that "Zoé" sorts next to "Zoe" and not after "Zyra".
 
         private static string GetJoined(List<string> Labels)
         {
@@ -669,14 +697,26 @@ namespace LolTeam.Client.ViewModels
         private void SetChampionChoicesBuilt()
         {
 
+            SetChampionChoicesBuilt(GetSelectedChampion());
+
+        }// Builds the choices again (after a language change the display names and their order change); the chosen champion stays chosen.
+
+        private void SetChampionChoicesBuilt(string Previous)
+        {
+
             List<string> Choices=new List<string> { Localizer.GetText("Filter.AllChampions") };
 
-            Choices.AddRange(ChampionList);
+            ChampionList.Sort((Left, Right)=>string.Compare(GetSortKey(Left), GetSortKey(Right), StringComparison.OrdinalIgnoreCase));
+            ChampionIndex=Previous.Length==0 ? 0 : ChampionList.IndexOf(Previous)+1;
+
+            for(int Index=0; Index<ChampionList.Count; Index++)
+                Choices.Add(ChampionNameProvider.GetDisplayName(ChampionList[Index]));
+
             Champions=Choices;
             RaisePropertyChanged(nameof(ChampionChoices));
             RaisePropertyChanged(nameof(SelectedChampionIndex));
 
-        }// "All champions" first, then the names.
+        }// "All champions" first, then the display names; the list is sorted by display name and the choice is found again by its internal name.
 
         private void SetSubstituteChoicesBuilt()
         {

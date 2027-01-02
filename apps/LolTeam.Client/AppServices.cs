@@ -9,6 +9,7 @@ using ApiConnector.Http;
 using ApiConnector.Model;
 using ApiConnector.RateLimit;
 using LolTeam.Client.Services;
+using LolTeam.Client.Services.Champions;
 using LolTeam.Client.Services.Collection;
 using LolTeam.Client.Services.Pdf;
 using LolTeam.Client.Services.Server;
@@ -70,11 +71,12 @@ namespace LolTeam.Client
             CollectionScheduler Scheduler=new CollectionScheduler(Collection, TimeProvider.System);
             SettingsViewModel Settings=new SettingsViewModel(SettingsStore, Localizer);
             TeamSettingsViewModel TeamSettings=new TeamSettingsViewModel(Server, SettingsStore, Localizer);
-            StatsFilterViewModel StatsFilter=new StatsFilterViewModel(Localizer);
+            ChampionNames ChampionNameSource=new ChampionNames(Localizer);
+            StatsFilterViewModel StatsFilter=new StatsFilterViewModel(Localizer, null, ChampionNameSource);
             StatsPdfExport PdfExport=new StatsPdfExport(new SkiaPdfExporter(), Localizer, StatsFilter, TeamSettings.GetTeamName, TimeProvider.System, TimeZoneInfo.Local);
-            DatabaseViewModel Database=new DatabaseViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer);
+            DatabaseViewModel Database=new DatabaseViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, null, ChampionNameSource);
             GlobalStatsViewModel GlobalStats=new GlobalStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, PdfExport);
-            DetailedStatsViewModel DetailedStats=new DetailedStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, null, PdfExport);
+            DetailedStatsViewModel DetailedStats=new DetailedStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, null, PdfExport, ChampionNameSource);
             MainWindowViewModel MainWindow=new MainWindowViewModel(Navigation, Localizer, Settings, TeamSettings, Database, GlobalStats, DetailedStats, Collection, Server);
 
             // The automatic collection runs only while the user is signed in.

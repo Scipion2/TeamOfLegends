@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using LolTeam.Client.LocalData;
 using LolTeam.Client.Services;
+using LolTeam.Client.Services.Champions;
 using LolTeam.Client.Services.Stats;
 using LolTeam.Stats.Model;
 
@@ -13,7 +14,7 @@ namespace LolTeam.Client.ViewModels
     public sealed class GameDetailViewModel
     {
 
-        public GameDetailViewModel(GameSummary Game, IReadOnlyList<StoredOpponent> Opponents, IReadOnlyDictionary<string, string> Names, ILocalizer Localizer, TimeZoneInfo Zone)
+        public GameDetailViewModel(GameSummary Game, IReadOnlyList<StoredOpponent> Opponents, IReadOnlyDictionary<string, string> Names, ILocalizer Localizer, IChampionNames ChampionNameProvider, TimeZoneInfo Zone)
         {
 
             string Start=TimeZoneInfo.ConvertTime(Game.GameStart, Zone).ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
@@ -40,7 +41,7 @@ namespace LolTeam.Client.ViewModels
                 TeamList.Add(new GameDetailRowViewModel(
                     PlayerNameFormatter.GetText(Line.Puuid, Names),
                     Localizer.GetText("Position."+Line.Position),
-                    Line.ChampionName,
+                    ChampionNameProvider.GetDisplayName(Line.ChampionName),
                     Line.Kills+" / "+Line.Deaths+" / "+Line.Assists,
                     Line.IsSubstitute ? Localizer.GetText("Database.Substitute") : string.Empty));
 
@@ -57,7 +58,7 @@ namespace LolTeam.Client.ViewModels
                 OpponentList.Add(new GameDetailRowViewModel(
                     string.Empty,
                     Localizer.GetText("Position."+Opponent.Position),
-                    Opponent.ChampionName,
+                    ChampionNameProvider.GetDisplayName(Opponent.ChampionName),
                     RankTextFormatter.GetText(Opponent.Rank, Localizer),
                     ReadAt));
 

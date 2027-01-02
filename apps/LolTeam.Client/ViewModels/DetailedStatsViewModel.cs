@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using LolTeam.Client.Charts;
 using LolTeam.Client.Services;
+using LolTeam.Client.Services.Champions;
 using LolTeam.Client.Services.Stats;
 using LolTeam.Stats.Aggregation;
 using LolTeam.Stats.Catalog;
@@ -31,6 +32,7 @@ namespace LolTeam.Client.ViewModels
         private readonly Func<IReadOnlyDictionary<string, string>> GetMemberNames;
         private readonly INavigationService Navigation;
         private readonly ILocalizer Localizer;
+        private readonly IChampionNames ChampionNameProvider;
         private readonly TimeZoneInfo Zone;
         private readonly StatsAggregator Aggregator=new StatsAggregator();
         private readonly StatsTimeSeries TimeSeries=new StatsTimeSeries();
@@ -46,9 +48,10 @@ namespace LolTeam.Client.ViewModels
         private string StatusText=string.Empty;
         private string ExportStatusText=string.Empty;
 
-        public DetailedStatsViewModel(IStatsSource Source, Func<IReadOnlyDictionary<string, string>> GetMemberNames, StatsFilterViewModel Filter, INavigationService Navigation, ILocalizer Localizer, TimeZoneInfo? Zone=null, StatsPdfExport? PdfExport=null)
+        public DetailedStatsViewModel(IStatsSource Source, Func<IReadOnlyDictionary<string, string>> GetMemberNames, StatsFilterViewModel Filter, INavigationService Navigation, ILocalizer Localizer, TimeZoneInfo? Zone=null, StatsPdfExport? PdfExport=null, IChampionNames? ChampionNameProvider=null)
         {
 
+            this.ChampionNameProvider=ChampionNameProvider??new ChampionNames(Localizer);
             this.Source=Source;
             this.GetMemberNames=GetMemberNames;
             this.Filter=Filter;
@@ -532,7 +535,7 @@ namespace LolTeam.Client.ViewModels
             if(Totals.Count>MaxChampionBars)
                 Totals.RemoveRange(MaxChampionBars, Totals.Count-MaxChampionBars);
 
-            SetBarsFilled(Built, Totals, Statistic, Key=>Key);
+            SetBarsFilled(Built, Totals, Statistic, Key=>ChampionNameProvider.GetDisplayName(Key));
 
         }// One bar per champion among the most played ones, the biggest value first.
 
@@ -607,7 +610,7 @@ namespace LolTeam.Client.ViewModels
 
                 }
                 else
-                    Name=Kind==DetailedChartKind.PieByPlayer ? PlayerNameFormatter.GetText(Slice.Key, Names) : Slice.Key;
+                    Name=Kind==DetailedChartKind.PieByPlayer ? PlayerNameFormatter.GetText(Slice.Key, Names) : ChampionNameProvider.GetDisplayName(Slice.Key);
 
                 string Text=Slice.Games.ToString("N0", Culture)+" – "+StatTextFormatter.GetText((double)Slice.Games/Total, StatFormat.Percentage, Localizer.Language);
 
