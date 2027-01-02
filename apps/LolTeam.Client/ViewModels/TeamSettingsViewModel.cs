@@ -564,6 +564,13 @@ namespace LolTeam.Client.ViewModels
 
         }// Updates the sign-in state and tells the listeners.
 
+        public string GetTeamName()
+        {
+
+            return CurrentTeam is null ? string.Empty : CurrentTeam.Name;
+
+        }// Name of the loaded team, or an empty text when no team is loaded (used in the header of the PDF export).
+
         public IReadOnlyDictionary<string, string> GetMemberNames()
         {
 

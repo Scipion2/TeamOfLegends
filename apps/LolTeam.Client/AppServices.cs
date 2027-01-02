@@ -10,6 +10,7 @@ using ApiConnector.Model;
 using ApiConnector.RateLimit;
 using LolTeam.Client.Services;
 using LolTeam.Client.Services.Collection;
+using LolTeam.Client.Services.Pdf;
 using LolTeam.Client.Services.Server;
 using LolTeam.Client.Services.Stats;
 using LolTeam.Client.Services.Updates;
@@ -70,8 +71,9 @@ namespace LolTeam.Client
             SettingsViewModel Settings=new SettingsViewModel(SettingsStore, Localizer);
             TeamSettingsViewModel TeamSettings=new TeamSettingsViewModel(Server, SettingsStore, Localizer);
             StatsFilterViewModel StatsFilter=new StatsFilterViewModel(Localizer);
-            GlobalStatsViewModel GlobalStats=new GlobalStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer);
-            DetailedStatsViewModel DetailedStats=new DetailedStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer);
+            StatsPdfExport PdfExport=new StatsPdfExport(new PdfSharpExporter(), Localizer, StatsFilter, TeamSettings.GetTeamName, TimeProvider.System, TimeZoneInfo.Local);
+            GlobalStatsViewModel GlobalStats=new GlobalStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, PdfExport);
+            DetailedStatsViewModel DetailedStats=new DetailedStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, null, PdfExport);
             MainWindowViewModel MainWindow=new MainWindowViewModel(Navigation, Localizer, Settings, TeamSettings, GlobalStats, DetailedStats, Collection, Server);
 
             // The automatic collection runs only while the user is signed in.

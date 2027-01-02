@@ -28,6 +28,13 @@
 
       </WrapPanel>
 
+      <StackPanel Orientation="Horizontal" Margin="0,4,0,0" IsVisible="{Binding IsExportAvailable}">
+        <Button Content="{Binding ExportLabel}" Click="OnExportClick" />
+        <TextBlock Text="{Binding ExportStatus}" Classes="Hint" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <StackPanel x:Name="Results">
+
       <TextBlock Text="{Binding Status}" Classes="Hint" Margin="0,4,0,0" TextWrapping="Wrap" />
 
       <TextBlock Text="{Binding ChartTitle}" Classes="Label" Margin="0,16,0,8" />
@@ -35,6 +42,8 @@
       <charts:BarChartControl Items="{Binding ChartItems}" IsVisible="{Binding IsBarChart}" />
       <charts:LineChartControl Items="{Binding ChartItems}" IsVisible="{Binding IsLineChart}" />
       <charts:PieChartControl Items="{Binding ChartItems}" OthersIndex="{Binding OthersIndex}" IsVisible="{Binding IsPieChart}" />
+
+      </StackPanel>
 
     </StackPanel>
 
