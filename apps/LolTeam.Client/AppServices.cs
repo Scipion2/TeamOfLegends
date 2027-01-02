@@ -71,7 +71,7 @@ namespace LolTeam.Client
             SettingsViewModel Settings=new SettingsViewModel(SettingsStore, Localizer);
             TeamSettingsViewModel TeamSettings=new TeamSettingsViewModel(Server, SettingsStore, Localizer);
             StatsFilterViewModel StatsFilter=new StatsFilterViewModel(Localizer);
-            StatsPdfExport PdfExport=new StatsPdfExport(new PdfSharpExporter(), Localizer, StatsFilter, TeamSettings.GetTeamName, TimeProvider.System, TimeZoneInfo.Local);
+            StatsPdfExport PdfExport=new StatsPdfExport(new SkiaPdfExporter(), Localizer, StatsFilter, TeamSettings.GetTeamName, TimeProvider.System, TimeZoneInfo.Local);
             DatabaseViewModel Database=new DatabaseViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer);
             GlobalStatsViewModel GlobalStats=new GlobalStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, PdfExport);
             DetailedStatsViewModel DetailedStats=new DetailedStatsViewModel(new SqliteStatsSource(SettingsStore), TeamSettings.GetMemberNames, StatsFilter, Navigation, Localizer, null, PdfExport);

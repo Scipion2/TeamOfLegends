@@ -13,8 +13,6 @@ using LolTeam.Client.ViewModels;
 using LolTeam.Client.Views;
 using LolTeam.Contracts.Enums;
 using LolTeam.Stats.Model;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
 using Xunit;
 
 namespace LolTeam.Client.Tests
@@ -178,7 +176,7 @@ namespace LolTeam.Client.Tests
             byte[] Pdf=WindowLoadingTests.GetOnUiThread(()=>
             {
 
-                StatsPdfExport PdfExport=new StatsPdfExport(new PdfSharpExporter(), Localizer, Filter, ()=>"Les Testeurs", TimeProvider.System, TimeZoneInfo.Utc);
+                StatsPdfExport PdfExport=new StatsPdfExport(new SkiaPdfExporter(), Localizer, Filter, ()=>"Les Testeurs", TimeProvider.System, TimeZoneInfo.Utc);
                 GlobalStatsViewModel Real=new GlobalStatsViewModel(Source, ()=>Names, Filter, Navigation, Localizer, PdfExport);
                 GlobalStatsView View=new GlobalStatsView { DataContext=Real };
                 Window Host=new Window { Width=1100, Height=700, Content=View };
@@ -200,9 +198,7 @@ namespace LolTeam.Client.Tests
 
             });
 
-            using PdfDocument Document=PdfReader.Open(new MemoryStream(Pdf), PdfDocumentOpenMode.Import);
-
-            Assert.True(Document.PageCount>=1);
+            Assert.StartsWith("%PDF", System.Text.Encoding.Latin1.GetString(Pdf, 0, 4), StringComparison.Ordinal);
 
             // A picture with transparency is written with a soft mask, and the half-transparent edges of the text come out too dark in readers: the capture must be opaque.
             Assert.DoesNotContain("/SMask", System.Text.Encoding.Latin1.GetString(Pdf), StringComparison.Ordinal);

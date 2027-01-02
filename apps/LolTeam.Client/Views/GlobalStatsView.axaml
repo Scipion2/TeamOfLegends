@@ -51,7 +51,14 @@
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="vm:TableColumnViewModel">
-            <Button Content="{Binding Header}" Command="{Binding SortCommand}" Width="{Binding Width}" Classes="ColumnHeader" />
+            <Button Content="{Binding Header}" Command="{Binding SortCommand}" Width="{Binding Width}" Classes="ColumnHeader" VerticalAlignment="Top">
+              <!-- A long header (for example "Participation aux éliminations") goes on two lines instead of being cut. -->
+              <Button.ContentTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                </DataTemplate>
+              </Button.ContentTemplate>
+            </Button>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
