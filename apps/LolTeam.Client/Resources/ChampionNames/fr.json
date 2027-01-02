@@ -1,0 +1,28 @@
+{
+  "Version": "16.24.1",
+  "Names": {
+    "AurelionSol": "Aurelion Sol",
+    "Belveth": "Bel'Veth",
+    "Chogath": "Cho'Gath",
+    "DrMundo": "Dr. Mundo",
+    "JarvanIV": "Jarvan IV",
+    "KSante": "K'Santé",
+    "Kaisa": "Kai'Sa",
+    "Khazix": "Kha'Zix",
+    "KogMaw": "Kog'Maw",
+    "Leblanc": "LeBlanc",
+    "LeeSin": "Lee Sin",
+    "MasterYi": "Maître Yi",
+    "MissFortune": "Miss Fortune",
+    "MonkeyKing": "Wukong",
+    "Nunu": "Nunu et Willump",
+    "RekSai": "Rek'Sai",
+    "Renata": "Renata Glasc",
+    "Seraphine": "Séraphine",
+    "TahmKench": "Tahm Kench",
+    "TwistedFate": "Twisted Fate",
+    "Velkoz": "Vel'Koz",
+    "XinZhao": "Xin Zhao",
+    "Zoe": "Zoé"
+  }
+}

@@ -40,9 +40,11 @@
     <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
 
-  <!-- Fonts of the PDF export, read with GetManifestResourceStream under the name "Fonts.<file>" (the PDF uses the same fonts on every system). -->
+  <!-- Fonts of the PDF export, read with GetManifestResourceStream under the name "Fonts.<file>" (the PDF uses the same fonts on every system).
+       Champion name tables ("ChampionNames.<language>.json"): internal Riot name -> display name, only for the champions whose name differs. -->
   <ItemGroup>
     <EmbeddedResource Include="Resources\Fonts\*.ttf" LogicalName="Fonts.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources\ChampionNames\*.json" LogicalName="ChampionNames.%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

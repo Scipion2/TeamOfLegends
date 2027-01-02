@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using LolTeam.Client.LocalData;
 using LolTeam.Client.Services;
+using LolTeam.Client.Services.Champions;
 using LolTeam.Client.Services.Stats;
 using LolTeam.Stats.Aggregation;
 using LolTeam.Stats.Filters;
@@ -24,6 +25,7 @@ namespace LolTeam.Client.ViewModels
         private readonly Func<IReadOnlyDictionary<string, string>> GetMemberNames;
         private readonly INavigationService Navigation;
         private readonly ILocalizer Localizer;
+        private readonly IChampionNames ChampionNameProvider;
         private readonly TimeZoneInfo Zone;
         private readonly StatsGames GamesBuilder=new StatsGames();
         private IReadOnlyList<PlayerGameLine> Lines=new List<PlayerGameLine>();
@@ -36,9 +38,10 @@ namespace LolTeam.Client.ViewModels
         private int DetailRequest;
         private string StatusText=string.Empty;
 
-        public DatabaseViewModel(IStatsSource Source, Func<IReadOnlyDictionary<string, string>> GetMemberNames, StatsFilterViewModel Filter, INavigationService Navigation, ILocalizer Localizer, TimeZoneInfo? Zone=null)
+        public DatabaseViewModel(IStatsSource Source, Func<IReadOnlyDictionary<string, string>> GetMemberNames, StatsFilterViewModel Filter, INavigationService Navigation, ILocalizer Localizer, TimeZoneInfo? Zone=null, IChampionNames? ChampionNameProvider=null)
         {
 
+            this.ChampionNameProvider=ChampionNameProvider??new ChampionNames(Localizer);
             this.Source=Source;
             this.GetMemberNames=GetMemberNames;
             this.Filter=Filter;
@@ -327,7 +330,7 @@ namespace LolTeam.Client.ViewModels
                 List<string> Champions=new List<string>();
 
                 for(int LineIndex=0; LineIndex<Game.Lines.Count; LineIndex++)
-                    Champions.Add(Game.Lines[LineIndex].ChampionName);
+                    Champions.Add(ChampionNameProvider.GetDisplayName(Game.Lines[LineIndex].ChampionName));
 
                 Rows.Add(new GameRowViewModel(
                     Game.MatchId,
@@ -401,7 +404,7 @@ namespace LolTeam.Client.ViewModels
             if(DetailGame is null)
                 DetailValue=null;
             else
-                DetailValue=new GameDetailViewModel(DetailGame, DetailOpponents, GetMemberNames(), Localizer, Zone);
+                DetailValue=new GameDetailViewModel(DetailGame, DetailOpponents, GetMemberNames(), Localizer, ChampionNameProvider, Zone);
 
             RaisePropertyChanged(nameof(Detail));
             RaisePropertyChanged(nameof(IsDetailOpen));
