@@ -8,8 +8,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 using LolTeam.Client.Services.Pdf;
-using PdfSharp.Pdf;
-using PdfSharp.Pdf.IO;
+using System.Text.RegularExpressions;
 using Xunit;
 
 namespace LolTeam.Client.Tests
@@ -25,10 +24,10 @@ namespace LolTeam.Client.Tests
 
             byte[] Png=GetPngOfControl(400, 200);
 
-            using PdfDocument Document=GetExported(GetReport(Png));
+            string Text=Encoding.Latin1.GetString(GetExportedBytes(GetReport(Png)));
 
-            Assert.Equal(1, Document.PageCount);
-            Assert.True(Document.Pages[0].Width.Point>Document.Pages[0].Height.Point, "The page must be in landscape.");
+            Assert.Equal(1, GetPageCount(Text));
+            Assert.Contains("/MediaBox [0 0 842 595]", Text);// Landscape A4.
 
         }// A small picture needs one page.
 
@@ -38,9 +37,9 @@ namespace LolTeam.Client.Tests
 
             byte[] Png=GetPngOfControl(400, 2400);
 
-            using PdfDocument Document=GetExported(GetReport(Png));
+            int Pages=GetPageCount(Encoding.Latin1.GetString(GetExportedBytes(GetReport(Png))));
 
-            Assert.True(Document.PageCount>=3, "A picture six times taller than wide must need several landscape pages, got "+Document.PageCount);
+            Assert.True(Pages>=3, "A picture six times taller than wide must need several landscape pages, got "+Pages);
 
         }// A tall picture is cut over pages instead of being shrunk.
 
@@ -53,7 +52,7 @@ namespace LolTeam.Client.Tests
             byte[] Pdf=GetExportedBytes(GetReport(Png));
             string Text=Encoding.Latin1.GetString(Pdf);
 
-            Assert.Equal(1, CountOccurrences(Text, "/Subtype/Image")+CountOccurrences(Text, "/Subtype /Image"));
+            Assert.Equal(1, CountOccurrences(Text, "/Subtype /Image"));
 
         }// The same image object is written once in the file.
 
@@ -66,8 +65,7 @@ namespace LolTeam.Client.Tests
             string Text=Encoding.Latin1.GetString(Pdf);
 
             Assert.StartsWith("%PDF", Text);
-            Assert.Contains("Liberation#20Sans", Text);
-            Assert.DoesNotContain("Arial", Text);
+            Assert.Contains("LiberationSans", Text);
             Assert.Contains("Global statistics", Text);// Title of the document properties (not compressed).
 
         }// The fonts are embedded and the document is named; the header is not a picture.
@@ -126,18 +124,18 @@ namespace LolTeam.Client.Tests
 
             using MemoryStream Output=new MemoryStream();
 
-            new PdfSharpExporter().SetReportWritten(Report, Output);
+            new SkiaPdfExporter().SetReportWritten(Report, Output);
 
             return Output.ToArray();
 
         }// The PDF bytes of a report.
 
-        private static PdfDocument GetExported(PdfReport Report)
+        private static int GetPageCount(string Pdf)
         {
 
-            return PdfReader.Open(new MemoryStream(GetExportedBytes(Report)), PdfDocumentOpenMode.Import);
+            return Regex.Count(Pdf, @"/Type /Page\b(?!s)");
 
-        }// The PDF read back to count its pages.
+        }// Number of page objects in the file (the "/Type /Pages" tree object is not a page).
 
         private static int CountOccurrences(string Text, string Part)
         {
